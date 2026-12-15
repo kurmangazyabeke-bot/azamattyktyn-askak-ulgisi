@@ -5,9 +5,7 @@ import {
   BookMarked,
   BookOpen,
   Camera,
-  ChevronDown,
   ChevronRight,
-  ChevronUp,
   FileText,
   Info,
   RotateCcw,
@@ -68,8 +66,6 @@ export const HomePage: React.FC<HomePageProps> = ({
   onOpenPageInPdf,
 }) => {
   const t = TRANSLATIONS[lang];
-  const [annotationExpanded, setAnnotationExpanded] = useState(false);
-  const [bioExpanded, setBioExpanded] = useState(false);
   const [lightboxState, setLightboxState] = useState<{
     index: number;
     showOriginalPage: boolean;
@@ -172,41 +168,16 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </div>
               </div>
 
-              {/* Exact Verbatim Annotation from Page 2 with Read More toggle */}
+              {/* Exact Verbatim Annotation from Page 2 */}
               <div className="mt-5 sm:mt-6">
                 <p className="mb-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#C59B27] sm:mb-3 sm:text-[11px]">
                   {t.annotationHeading}
                 </p>
                 <div className="space-y-2.5 font-serif text-[13px] leading-relaxed text-[#16263B]/85 sm:space-y-3 sm:text-base">
-                  {(annotationExpanded
-                    ? originalAnnotationParagraphs
-                    : originalAnnotationParagraphs.slice(0, 1)
-                  ).map((para, index) => (
+                  {originalAnnotationParagraphs.map((para, index) => (
                     <p key={index}>{para}</p>
                   ))}
                 </div>
-                {originalAnnotationParagraphs.length > 1 && (
-                  <button
-                    type="button"
-                    onClick={() => setAnnotationExpanded((v) => !v)}
-                    className="mt-2.5 inline-flex items-center gap-1 text-xs font-semibold text-[#9E7A19] transition-colors hover:text-[#16263B]"
-                  >
-                    <span>
-                      {annotationExpanded
-                        ? lang === 'kk'
-                          ? 'Жасыру'
-                          : 'Свернуть'
-                        : lang === 'kk'
-                        ? 'Толығырақ оқу'
-                        : 'Читать больше'}
-                    </span>
-                    {annotationExpanded ? (
-                      <ChevronUp className="h-3.5 w-3.5" />
-                    ) : (
-                      <ChevronDown className="h-3.5 w-3.5" />
-                    )}
-                  </button>
-                )}
               </div>
 
               {/* Smart Continue Reading CTA Block */}
@@ -371,17 +342,14 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </div>
               </div>
 
-              {/* Exact Official Back Cover Biography Paragraphs with Read More toggle */}
+              {/* Exact Official Back Cover Biography Paragraphs */}
               <div className="lg:col-span-8">
                 <div className="space-y-3 font-serif text-[13px] leading-relaxed text-[#FAF8F5]/88 sm:space-y-4 sm:text-[15.5px]">
-                  {(bioExpanded
-                    ? backCoverBiography.paragraphs
-                    : backCoverBiography.paragraphs.slice(0, 1)
-                  ).map((para, i, arr) => (
+                  {backCoverBiography.paragraphs.map((para, i, arr) => (
                     <p
                       key={i}
                       className={
-                        bioExpanded && i === arr.length - 1
+                        i === arr.length - 1
                           ? 'pt-1 font-display text-lg font-semibold text-[#D9B650] sm:text-xl'
                           : ''
                       }
@@ -390,27 +358,6 @@ export const HomePage: React.FC<HomePageProps> = ({
                     </p>
                   ))}
                 </div>
-
-                <button
-                  type="button"
-                  onClick={() => setBioExpanded((v) => !v)}
-                  className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-[#C59B27]/50 bg-[#C59B27]/15 px-4 py-2 text-xs font-semibold text-[#D9B650] transition-colors hover:bg-[#C59B27] hover:text-[#0D223C]"
-                >
-                  <span>
-                    {bioExpanded
-                      ? lang === 'kk'
-                        ? 'Қысқарту'
-                        : 'Свернуть'
-                      : lang === 'kk'
-                      ? 'Толығырақ оқу'
-                      : 'Читать больше'}
-                  </span>
-                  {bioExpanded ? (
-                    <ChevronUp className="h-3.5 w-3.5" />
-                  ) : (
-                    <ChevronDown className="h-3.5 w-3.5" />
-                  )}
-                </button>
               </div>
             </div>
           </div>
