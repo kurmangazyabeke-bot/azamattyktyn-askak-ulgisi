@@ -120,7 +120,7 @@ export const HomePage: React.FC<HomePageProps> = ({
       {/* ================================================================= */}
       {/* 1. HERO SECTION WITH 3D INTERACTIVE OFFICIAL COVER                */}
       {/* ================================================================= */}
-      <section className="academic-pattern relative overflow-hidden border-b border-[#16263B]/10">
+      <section className="academic-pattern relative overflow-hidden">
         {/* Subtle radial warm gold & navy atmosphere */}
         <div
           aria-hidden="true"
@@ -291,19 +291,29 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* ================================================================= */}
-      {/* 1.5 OFFICIAL HERO BIOGRAPHY SECTION (BACK COVER ARCH-TOP STYLE)   */}
+      {/* 1.5 OFFICIAL HERO BIOGRAPHY SECTION (SEAMLESS GRADIENT BLEND)     */}
       {/* ================================================================= */}
-      <section className="relative overflow-hidden border-b border-[#C59B27]/25 bg-[#0D223C] py-14 text-[#FAF8F5] sm:py-20">
+      <section className="relative overflow-hidden bg-[#0D223C] pb-28 pt-28 text-[#FAF8F5] sm:pb-36 sm:pt-36">
+        {/* Top seamless melt: Hero (#FAF8F5) -> Biography (#0D223C) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-20 top-10 h-72 w-72 rounded-full bg-[#C59B27]/10 blur-3xl"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-28 bg-gradient-to-b from-[#FAF8F5] via-[#FAF8F5]/55 to-transparent sm:h-36"
+        />
+        {/* Bottom seamless melt: Biography (#0D223C) -> Contents (#FAF8F5) */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 bg-gradient-to-t from-[#FAF8F5] via-[#FAF8F5]/55 to-transparent sm:h-36"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-20 bottom-10 h-72 w-72 rounded-full bg-[#38BDF8]/8 blur-3xl"
+          className="pointer-events-none absolute -left-20 top-24 h-72 w-72 rounded-full bg-[#C59B27]/12 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-20 bottom-24 h-72 w-72 rounded-full bg-[#38BDF8]/10 blur-3xl"
         />
 
-        <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="relative z-20 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           {/* Iconic arch-top frame inspired by the official back cover */}
           <Reveal variant="up">
           <div className="relative rounded-3xl border border-[#C59B27]/35 bg-[#122B4A]/70 p-6 shadow-2xl backdrop-blur-sm sm:p-10 lg:p-12">
@@ -615,11 +625,11 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* ================================================================= */}
-      {/* 3. ФОТОШЕЖІРЕ PREVIEW GALLERY (pp. 98-113)                        */}
+      {/* 3. ФОТОШЕЖІРЕ PREVIEW GALLERY (SEAMLESS GRADIENT BLEND)           */}
       {/* ================================================================= */}
       <section
         id="archive"
-        className="scroll-mt-20 border-t border-[#16263B]/10 bg-[#F3EFE8]/70 py-14 sm:py-20"
+        className="scroll-mt-20 bg-gradient-to-b from-[#FAF8F5] via-[#F3EFE8]/85 to-[#F3EFE8] py-16 sm:py-24"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -666,10 +676,14 @@ export const HomePage: React.FC<HomePageProps> = ({
       </section>
 
       {/* ================================================================= */}
-      {/* 4. AUTHENTIC BOOK COLOPHON FOOTER (Page 211)                      */}
+      {/* 4. AUTHENTIC BOOK COLOPHON FOOTER (SEAMLESS TOP BLEND)            */}
       {/* ================================================================= */}
-      <footer className="border-t border-[#16263B]/15 bg-[#16263B] text-[#FAF8F5]">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+      <footer className="relative bg-[#16263B] pt-20 text-[#FAF8F5] sm:pt-24">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#F3EFE8] via-[#F3EFE8]/45 to-transparent sm:h-24"
+        />
+        <div className="relative mx-auto max-w-6xl px-4 pb-12 pt-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 md:grid-cols-12">
             <div className="md:col-span-6">
               <p className="font-display text-2xl font-bold text-[#FAF8F5]">
