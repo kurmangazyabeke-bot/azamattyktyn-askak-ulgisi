@@ -13,6 +13,7 @@ import {
 import { TRANSLATIONS } from '../i18n/translations';
 import type { UiLanguage } from '../types/book';
 import { Navbar, type TopPageTab } from './Navbar';
+import { Reveal } from './Reveal';
 
 interface AuthorsPageProps {
   lang: UiLanguage;
@@ -75,9 +76,9 @@ export const AuthorsPage: React.FC<AuthorsPageProps> = ({
             const mInfo = getLocalizedMemoirInfo(memoir, lang);
 
             return (
+              <Reveal key={memoir.id} variant="up" delayMs={(idx % 3) * 75}>
               <article
-                key={memoir.id}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-[#16263B]/12 bg-white shadow-card transition-all hover:-translate-y-1 hover:border-[#C59B27] hover:shadow-lg"
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#16263B]/12 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-[#C59B27] hover:shadow-lg"
               >
                 {/* Top Portrait + Identity */}
                 <div
@@ -168,6 +169,7 @@ export const AuthorsPage: React.FC<AuthorsPageProps> = ({
                   </button>
                 </div>
               </article>
+              </Reveal>
             );
           })}
         </div>

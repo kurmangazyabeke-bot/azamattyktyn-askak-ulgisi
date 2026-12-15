@@ -1239,7 +1239,7 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
             left: `${selectionPopup.left}px`,
           }}
           onMouseDown={(e) => e.preventDefault()}
-          className="fixed z-40 flex max-w-[calc(100vw-20px)] -translate-x-1/2 items-center gap-1 rounded-xl border border-[#C59B27]/60 bg-[#16263B] p-1 text-xs font-semibold text-[#FAF8F5] shadow-2xl"
+          className="animate-modal-pop fixed z-40 flex max-w-[calc(100vw-20px)] -translate-x-1/2 items-center gap-1 rounded-xl border border-[#C59B27]/60 bg-[#16263B] p-1 text-xs font-semibold text-[#FAF8F5] shadow-2xl"
         >
           <button
             type="button"
@@ -1309,7 +1309,7 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
             className="fixed inset-0 bg-[#0E1928]/60 backdrop-blur-sm"
             onClick={() => setDrawerOpen(false)}
           />
-          <aside className="relative z-10 flex h-full w-[92vw] max-w-md flex-col bg-[#FAF8F5] text-[#16263B] shadow-2xl">
+          <aside className="animate-drawer-in relative z-10 flex h-full w-[92vw] max-w-md flex-col bg-[#FAF8F5] text-[#16263B] shadow-2xl">
             {/* Drawer Header */}
             <div className="flex items-center justify-between border-b border-[#16263B]/10 px-4 py-3.5">
               <div className="flex items-center gap-2">
@@ -1683,7 +1683,7 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
         >
           <form
             onSubmit={handleConfirmBookmark}
-            className="w-full max-w-md overflow-hidden rounded-2xl bg-[#FAF8F5] text-[#16263B] shadow-2xl"
+            className="animate-modal-pop w-full max-w-md overflow-hidden rounded-2xl bg-[#FAF8F5] text-[#16263B] shadow-2xl"
           >
             <div className="flex items-center justify-between border-b border-[#16263B]/10 px-5 py-3.5">
               <div className="flex items-center gap-2">
@@ -1747,7 +1747,7 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
       {/* ================================================================= */}
       {searchOpen && (
         <div className="fixed inset-0 z-50 flex items-start justify-center bg-[#0E1928]/65 p-4 pt-14 backdrop-blur-sm">
-          <div className="w-full max-w-2xl overflow-hidden rounded-2xl bg-[#FAF8F5] text-[#16263B] shadow-2xl">
+          <div className="animate-modal-pop w-full max-w-2xl overflow-hidden rounded-2xl bg-[#FAF8F5] text-[#16263B] shadow-2xl">
             <div className="flex items-center gap-3 border-b border-[#16263B]/10 px-4 py-3.5">
               <Search className="h-5 w-5 text-[#C59B27]" />
               <input
@@ -1855,7 +1855,7 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
 
       {/* Subtle Bottom Toast Notification */}
       {toastMessage && (
-        <div className="fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-full border border-[#C59B27]/60 bg-[#16263B] px-5 py-2.5 text-xs font-semibold text-[#FAF8F5] shadow-2xl">
+        <div className="animate-toast-up fixed bottom-5 left-1/2 z-50 -translate-x-1/2 rounded-full border border-[#C59B27]/60 bg-[#16263B] px-5 py-2.5 text-xs font-semibold text-[#FAF8F5] shadow-2xl">
           {toastMessage}
         </div>
       )}

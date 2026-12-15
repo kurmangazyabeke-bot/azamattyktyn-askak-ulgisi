@@ -40,6 +40,7 @@ import { KazakhOrnament } from './KazakhOrnament';
 import { Navbar, type TopPageTab } from './Navbar';
 import { PhotoArchiveCarousel } from './PhotoArchiveCarousel';
 import { PhotoLightbox } from './PhotoLightbox';
+import { Reveal } from './Reveal';
 
 interface HomePageProps {
   lang: UiLanguage;
@@ -122,11 +123,11 @@ export const HomePage: React.FC<HomePageProps> = ({
         {/* Subtle radial warm gold & navy atmosphere */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-[#C59B27]/12 blur-3xl"
+          className="animate-glow-pulse pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-[#C59B27]/12 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 left-0 h-80 w-80 rounded-full bg-[#16263B]/7 blur-3xl"
+          className="animate-glow-pulse pointer-events-none absolute bottom-0 left-0 h-80 w-80 rounded-full bg-[#16263B]/7 blur-3xl"
         />
 
         <div className="relative mx-auto max-w-6xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
@@ -193,7 +194,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   <button
                     type="button"
                     onClick={handleSmartReadClick}
-                    className="group relative flex min-w-[260px] flex-1 flex-col items-start justify-center overflow-hidden rounded-xl bg-[#16263B] px-6 py-4 text-left text-[#FAF8F5] shadow-lg transition-all hover:bg-[#223754] sm:flex-initial"
+                    className="btn-gold-shimmer group relative flex min-w-[260px] flex-1 flex-col items-start justify-center overflow-hidden rounded-xl bg-[#16263B] px-6 py-4 text-left text-[#FAF8F5] shadow-lg transition-all hover:-translate-y-0.5 hover:bg-[#223754] active:scale-[0.99] sm:flex-initial"
                   >
                     <div className="flex w-full items-center justify-between gap-4">
                       <span className="flex items-center gap-2.5 text-base font-semibold">
@@ -303,6 +304,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
         <div className="relative mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           {/* Iconic arch-top frame inspired by the official back cover */}
+          <Reveal variant="up">
           <div className="relative rounded-3xl border border-[#C59B27]/35 bg-[#122B4A]/70 p-6 shadow-2xl backdrop-blur-sm sm:p-10 lg:p-12">
             {/* Centered Arch Title Pill */}
             <div className="mb-8 text-center">
@@ -333,20 +335,19 @@ export const HomePage: React.FC<HomePageProps> = ({
 
                 <div className="mt-5 grid w-full grid-cols-1 gap-2 sm:mt-6 sm:grid-cols-2 sm:gap-2.5 lg:grid-cols-1">
                   {bioData.highlights.map((hl, i) => (
-                    <div
-                      key={i}
-                      className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-[#0D223C]/75 px-3 py-2 sm:px-3.5 sm:py-2.5"
-                    >
-                      <Award className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C59B27] sm:h-4 sm:w-4" />
-                      <div>
-                        <p className="text-[11px] font-semibold text-[#FAF8F5] sm:text-xs">
-                          {hl.label}
-                        </p>
-                        <p className="text-[10px] text-white/55 sm:text-[11px]">
-                          {hl.sub}
-                        </p>
+                    <Reveal key={i} variant="left" delayMs={i * 80}>
+                      <div className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-[#0D223C]/75 px-3 py-2 transition-transform duration-300 hover:translate-x-1 hover:border-[#C59B27]/45 sm:px-3.5 sm:py-2.5">
+                        <Award className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C59B27] sm:h-4 sm:w-4" />
+                        <div>
+                          <p className="text-[11px] font-semibold text-[#FAF8F5] sm:text-xs">
+                            {hl.label}
+                          </p>
+                          <p className="text-[10px] text-white/55 sm:text-[11px]">
+                            {hl.sub}
+                          </p>
+                        </div>
                       </div>
-                    </div>
+                    </Reveal>
                   ))}
                 </div>
               </div>
@@ -370,6 +371,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
             </div>
           </div>
+          </Reveal>
         </div>
       </section>
 
@@ -520,55 +522,56 @@ export const HomePage: React.FC<HomePageProps> = ({
                 const isCurrentMemoir = progress?.memoirId === memoir.id;
                 const mInfo = getLocalizedMemoirInfo(memoir, lang);
                 return (
-                  <button
-                    key={memoir.id}
-                    type="button"
-                    onClick={() =>
-                      onOpenReader(memoirsChapter.id, memoir.startPage, memoir.id)
-                    }
-                    className={`group flex items-start gap-4 rounded-2xl border p-4 text-left transition-all hover:border-[#C59B27] hover:shadow-md ${
-                      isCurrentMemoir
-                        ? 'border-[#C59B27] bg-[#F3EFE8]/90 shadow-sm'
-                        : 'border-[#16263B]/12 bg-white shadow-card'
-                    }`}
-                  >
-                    {/* Real author portrait from public/images/authors/ */}
-                    <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-lg border border-[#16263B]/15 bg-[#F3EFE8]">
-                      <img
-                        src={memoir.portraitPath}
-                        alt={mInfo.authorName}
-                        loading="lazy"
-                        className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
-                      />
-                    </div>
-
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-bold text-[#C59B27]">
-                          #{idx + 1}
-                        </span>
-                        <span className="text-[11px] font-medium text-[#16263B]/55">
-                          {memoir.startPage}–{memoir.endPage} {t.pagesUnit}
-                        </span>
+                  <Reveal key={memoir.id} variant="up" delayMs={(idx % 3) * 70}>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onOpenReader(memoirsChapter.id, memoir.startPage, memoir.id)
+                      }
+                      className={`group flex h-full w-full items-start gap-4 rounded-2xl border p-4 text-left transition-all duration-300 hover:-translate-y-1 hover:border-[#C59B27] hover:shadow-md ${
+                        isCurrentMemoir
+                          ? 'border-[#C59B27] bg-[#F3EFE8]/90 shadow-sm'
+                          : 'border-[#16263B]/12 bg-white shadow-card'
+                      }`}
+                    >
+                      {/* Real author portrait from public/images/authors/ */}
+                      <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-lg border border-[#16263B]/15 bg-[#F3EFE8]">
+                        <img
+                          src={memoir.portraitPath}
+                          alt={mInfo.authorName}
+                          loading="lazy"
+                          className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                        />
                       </div>
 
-                      <h4 className="mt-1 font-display text-lg font-bold leading-tight text-[#16263B] transition-colors group-hover:text-[#9E7A19]">
-                        {mInfo.authorName}
-                      </h4>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-bold text-[#C59B27]">
+                            #{idx + 1}
+                          </span>
+                          <span className="text-[11px] font-medium text-[#16263B]/55">
+                            {memoir.startPage}–{memoir.endPage} {t.pagesUnit}
+                          </span>
+                        </div>
 
-                      {mInfo.authorRole && (
-                        <p className="mt-1 line-clamp-2 text-xs leading-snug text-[#16263B]/65">
-                          {mInfo.authorRole}
-                        </p>
-                      )}
+                        <h4 className="mt-1 font-display text-lg font-bold leading-tight text-[#16263B] transition-colors group-hover:text-[#9E7A19]">
+                          {mInfo.authorName}
+                        </h4>
 
-                      {mInfo.essayTitle && (
-                        <p className="mt-2 line-clamp-1 font-serif text-xs font-semibold italic text-[#16263B]/85">
-                          «{mInfo.essayTitle}»
-                        </p>
-                      )}
-                    </div>
-                  </button>
+                        {mInfo.authorRole && (
+                          <p className="mt-1 line-clamp-2 text-xs leading-snug text-[#16263B]/65">
+                            {mInfo.authorRole}
+                          </p>
+                        )}
+
+                        {mInfo.essayTitle && (
+                          <p className="mt-2 line-clamp-1 font-serif text-xs font-semibold italic text-[#16263B]/85">
+                            «{mInfo.essayTitle}»
+                          </p>
+                        )}
+                      </div>
+                    </button>
+                  </Reveal>
                 );
               })}
             </div>

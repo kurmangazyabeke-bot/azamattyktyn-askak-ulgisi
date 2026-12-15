@@ -17,8 +17,8 @@ export const InteractiveBookCover: React.FC<InteractiveBookCoverProps> = ({
 
   return (
     <div className="flex flex-col items-center">
-      {/* 3D Hardcover Book Stage */}
-      <div className="book-stage relative w-full max-w-[235px] py-2 sm:max-w-[330px]">
+      {/* 3D Hardcover Book Stage with gentle floating levitation */}
+      <div className="book-stage animate-book-float relative w-full max-w-[235px] py-2 sm:max-w-[330px]">
         <div
           className={`book-3d relative w-full cursor-pointer ${
             flipped ? 'book-flipped' : ''

@@ -264,7 +264,7 @@ export const QuoteCardModal: React.FC<QuoteCardModalProps> = ({
       role="dialog"
       aria-modal="true"
     >
-      <div className="flex max-h-[92vh] w-full max-w-xl flex-col overflow-hidden rounded-2xl bg-[#FAF8F5] text-[#16263B] shadow-2xl">
+      <div className="animate-modal-pop flex max-h-[92vh] w-full max-w-xl flex-col overflow-hidden rounded-2xl bg-[#FAF8F5] text-[#16263B] shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between border-b border-[#16263B]/10 px-5 py-3.5">
           <h3 className="font-display text-xl font-bold">
