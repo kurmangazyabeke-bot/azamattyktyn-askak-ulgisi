@@ -1,0 +1,1056 @@
+{
+  "sourcePdf": "book.pdf",
+  "dpi": 300,
+  "totalExtractedImages": 29,
+  "archiveImagesCount": 20,
+  "authorPortraitsCount": 9,
+  "renderedPagesCount": 25,
+  "renderedPages": [
+    {
+      "pdfPage": 98,
+      "printedPage": 98,
+      "category": "archive",
+      "path": "/images/pages/page-098.png",
+      "relativePath": "public/images/pages/page-098.png",
+      "dpi": 300,
+      "imagesCount": 1
+    },
+    {
+      "pdfPage": 99,
+      "printedPage": 99,
+      "category": "archive",
+      "path": "/images/pages/page-099.png",
+      "relativePath": "public/images/pages/page-099.png",
+      "dpi": 300,
+      "imagesCount": 1
+    },
+    {
+      "pdfPage": 100,
+      "printedPage": 100,
+      "category": "archive",
+      "path": "/images/pages/page-100.png",
+      "relativePath": "public/images/pages/page-100.png",
+      "dpi": 300,
+      "imagesCount": 1
+    },
+    {
+      "pdfPage": 101,
+      "printedPage": 101,
+      "category": "archive",
+      "path": "/images/pages/page-101.png",
+      "relativePath": "public/images/pages/page-101.png",
+      "dpi": 300,
+      "imagesCount": 1
+    },
+    {
+      "pdfPage": 102,
+      "printedPage": 102,
+      "category": "archive",
+      "path": "/images/pages/page-102.png",
+      "relativePath": "public/images/pages/page-102.png",
+      "dpi": 300,
+      "imagesCount": 1
+    },
+    {
+      "pdfPage": 103,
+      "printedPage": 103,
+      "category": "archive",
+      "path": "/images/pages/page-103.png",
+      "relativePath": "public/images/pages/page-103.png",
+      "dpi": 300,
+      "imagesCount": 2
+    },
+    {
+      "pdfPage": 104,
+      "printedPage": 104,
+      "category": "archive",
+      "path": "/images/pages/page-104.png",
+      "relativePath": "public/images/pages/page-104.png",
+      "dpi": 300,
+      "imagesCount": 2
+    },
+    {
+      "pdfPage": 105,
+      "printedPage": 105,
+      "category": "archive",
+      "path": "/images/pages/page-105.png",
+      "relativePath": "public/images/pages/page-105.png",
+      "dpi": 300,
+      "imagesCount": 1
+    },
+    {
+      "pdfPage": 106,
+      "printedPage": 106,
+      "category": "archive",
+      "path": "/images/pages/page-106.png",
+      "relativePath": "public/images/pages/page-106.png",
+      "dpi": 300,
+      "imagesCount": 1
+    },
+    {
+      "pdfPage": 107,
+      "printedPage": 107,
+      "category": "archive",
+      "path": "/images/pages/page-107.png",
+      "relativePath": "public/images/pages/page-107.png",
+      "dpi": 300,
+      "imagesCount": 1
+    },
+    {
+      "pdfPage": 108,
+      "printedPage": 108,
+      "category": "archive",
+      "path": "/images/pages/page-108.png",
+      "relativePath": "public/images/pages/page-108.png",
+      "dpi": 300,
+      "imagesCount": 1
+    },
+    {
+      "pdfPage": 109,
+      "printedPage": 109,
+      "category": "archive",
+      "path": "/images/pages/page-109.png",
+      "relativePath": "public/images/pages/page-109.png",
+      "dpi": 300,
+      "imagesCount": 1
+    },
+    {
+      "pdfPage": 110,
+      "printedPage": 110,
+      "category": "archive",
+      "path": "/images/pages/page-110.png",
+      "relativePath": "public/images/pages/page-110.png",
+      "dpi": 300,
+      "imagesCount": 2
+    },
+    {
+      "pdfPage": 111,
+      "printedPage": 111,
+      "category": "archive",
+      "path": "/images/pages/page-111.png",
+      "relativePath": "public/images/pages/page-111.png",
+      "dpi": 300,
+      "imagesCount": 1
+    },
+    {
+      "pdfPage": 112,
+      "printedPage": 112,
+      "category": "archive",
+      "path": "/images/pages/page-112.png",
+      "relativePath": "public/images/pages/page-112.png",
+      "dpi": 300,
+      "imagesCount": 2
+    },
+    {
+      "pdfPage": 113,
+      "printedPage": 113,
+      "category": "archive",
+      "path": "/images/pages/page-113.png",
+      "relativePath": "public/images/pages/page-113.png",
+      "dpi": 300,
+      "imagesCount": 1
+    },
+    {
+      "pdfPage": 114,
+      "printedPage": 114,
+      "category": "author",
+      "path": "/images/pages/page-114.png",
+      "relativePath": "public/images/pages/page-114.png",
+      "dpi": 300,
+      "imagesCount": 1
+    },
+    {
+      "pdfPage": 127,
+      "printedPage": 127,
+      "category": "author",
+      "path": "/images/pages/page-127.png",
+      "relativePath": "public/images/pages/page-127.png",
+      "dpi": 300,
+      "imagesCount": 1
+    },
+    {
+      "pdfPage": 134,
+      "printedPage": 134,
+      "category": "author",
+      "path": "/images/pages/page-134.png",
+      "relativePath": "public/images/pages/page-134.png",
+      "dpi": 300,
+      "imagesCount": 1
+    },
+    {
+      "pdfPage": 147,
+      "printedPage": 147,
+      "category": "author",
+      "path": "/images/pages/page-147.png",
+      "relativePath": "public/images/pages/page-147.png",
+      "dpi": 300,
+      "imagesCount": 1
+    },
+    {
+      "pdfPage": 157,
+      "printedPage": 157,
+      "category": "author",
+      "path": "/images/pages/page-157.png",
+      "relativePath": "public/images/pages/page-157.png",
+      "dpi": 300,
+      "imagesCount": 1
+    },
+    {
+      "pdfPage": 170,
+      "printedPage": 170,
+      "category": "author",
+      "path": "/images/pages/page-170.png",
+      "relativePath": "public/images/pages/page-170.png",
+      "dpi": 300,
+      "imagesCount": 1
+    },
+    {
+      "pdfPage": 180,
+      "printedPage": 180,
+      "category": "author",
+      "path": "/images/pages/page-180.png",
+      "relativePath": "public/images/pages/page-180.png",
+      "dpi": 300,
+      "imagesCount": 1
+    },
+    {
+      "pdfPage": 188,
+      "printedPage": 188,
+      "category": "author",
+      "path": "/images/pages/page-188.png",
+      "relativePath": "public/images/pages/page-188.png",
+      "dpi": 300,
+      "imagesCount": 1
+    },
+    {
+      "pdfPage": 197,
+      "printedPage": 197,
+      "category": "author",
+      "path": "/images/pages/page-197.png",
+      "relativePath": "public/images/pages/page-197.png",
+      "dpi": 300,
+      "imagesCount": 1
+    }
+  ],
+  "images": [
+    {
+      "id": "archive-p098-1",
+      "category": "archive",
+      "path": "/images/archive/archive-p098-1.jpg",
+      "filePath": "/images/archive/archive-p098-1.jpg",
+      "relativePath": "public/images/archive/archive-p098-1.jpg",
+      "pageRenderPath": "/images/pages/page-098.png",
+      "pdfPage": 98,
+      "printedPage": 98,
+      "imageIndexOnPage": 1,
+      "width": 1280,
+      "height": 1024,
+      "format": "jpg",
+      "xref": 216,
+      "bbox": [
+        0.0,
+        148.45,
+        426.05,
+        489.3
+      ],
+      "caption": "Дүсенбай әкеміз, Әсиякүл анамыз",
+      "captionLines": [
+        "Дүсенбай әкеміз, Әсиякүл анамыз"
+      ]
+    },
+    {
+      "id": "archive-p099-1",
+      "category": "archive",
+      "path": "/images/archive/archive-p099-1.jpg",
+      "filePath": "/images/archive/archive-p099-1.jpg",
+      "relativePath": "public/images/archive/archive-p099-1.jpg",
+      "pageRenderPath": "/images/pages/page-099.png",
+      "pdfPage": 99,
+      "printedPage": 99,
+      "imageIndexOnPage": 1,
+      "width": 1091,
+      "height": 1399,
+      "format": "jpg",
+      "xref": 219,
+      "bbox": [
+        -7.75,
+        -0.1,
+        437.5,
+        570.85
+      ],
+      "caption": "Мерейлі 60 жас. Қызылорда. 2017 жыл. 10 қаңтар",
+      "captionLines": [
+        "Мерейлі 60 жас. Қызылорда. 2017 жыл. 10 қаңтар"
+      ]
+    },
+    {
+      "id": "archive-p100-1",
+      "category": "archive",
+      "path": "/images/archive/archive-p100-1.jpg",
+      "filePath": "/images/archive/archive-p100-1.jpg",
+      "relativePath": "public/images/archive/archive-p100-1.jpg",
+      "pageRenderPath": "/images/pages/page-100.png",
+      "pdfPage": 100,
+      "printedPage": 100,
+      "imageIndexOnPage": 1,
+      "width": 1026,
+      "height": 1456,
+      "format": "jpg",
+      "xref": 222,
+      "bbox": [
+        0.0,
+        -24.7,
+        426.05,
+        580.0
+      ],
+      "caption": "Ерлан мен қызым Сабира отбасымен. Аружан, Елжан, Аяжан, Мейіржан, Батыржан. Алматы. 2026 жыл.",
+      "captionLines": [
+        "Ерлан мен қызым Сабира отбасымен. Аружан, Елжан, Аяжан,",
+        "Мейіржан, Батыржан. Алматы. 2026 жыл."
+      ]
+    },
+    {
+      "id": "archive-p101-1",
+      "category": "archive",
+      "path": "/images/archive/archive-p101-1.jpg",
+      "filePath": "/images/archive/archive-p101-1.jpg",
+      "relativePath": "public/images/archive/archive-p101-1.jpg",
+      "pageRenderPath": "/images/pages/page-101.png",
+      "pdfPage": 101,
+      "printedPage": 101,
+      "imageIndexOnPage": 1,
+      "width": 941,
+      "height": 1672,
+      "format": "jpg",
+      "xref": 225,
+      "bbox": [
+        0.0,
+        -155.6,
+        426.05,
+        601.45
+      ],
+      "caption": "Сабит балам, Ақботамен. Жанель, Аслан, Алина. Ташкент қаласы, 2026 жыл",
+      "captionLines": [
+        "Сабит балам, Ақботамен.",
+        "Жанель, Аслан, Алина. Ташкент қаласы, 2026 жыл"
+      ]
+    },
+    {
+      "id": "archive-p102-1",
+      "category": "archive",
+      "path": "/images/archive/archive-p102-1.jpg",
+      "filePath": "/images/archive/archive-p102-1.jpg",
+      "relativePath": "public/images/archive/archive-p102-1.jpg",
+      "pageRenderPath": "/images/pages/page-102.png",
+      "pdfPage": 102,
+      "printedPage": 102,
+      "imageIndexOnPage": 1,
+      "width": 1183,
+      "height": 1577,
+      "format": "jpg",
+      "xref": 228,
+      "bbox": [
+        0.05,
+        -14.8,
+        426.1,
+        552.95
+      ],
+      "caption": "Базарбаевтар отбасы. Ортада Бақытжан құда, Жамал құдағимен, екі шетінде Алихан күйеу бала, кіші қызым Майрамен, ұлдары Абылайхан мен Омар-Али, қыздары Айбибі, Кәусар. Қызылорда. 2026 жыл",
+      "captionLines": [
+        "Базарбаевтар отбасы. Ортада Бақытжан құда, Жамал құдағимен,",
+        "екі шетінде Алихан күйеу бала, кіші қызым Майрамен,",
+        "ұлдары Абылайхан мен Омар-Али, қыздары Айбибі, Кәусар.",
+        "Қызылорда. 2026 жыл"
+      ]
+    },
+    {
+      "id": "archive-p103-1",
+      "category": "archive",
+      "path": "/images/archive/archive-p103-1.jpg",
+      "filePath": "/images/archive/archive-p103-1.jpg",
+      "relativePath": "public/images/archive/archive-p103-1.jpg",
+      "pageRenderPath": "/images/pages/page-103.png",
+      "pdfPage": 103,
+      "printedPage": 103,
+      "imageIndexOnPage": 1,
+      "width": 1267,
+      "height": 713,
+      "format": "jpg",
+      "xref": 231,
+      "bbox": [
+        0.0,
+        -0.0,
+        426.05,
+        239.8
+      ],
+      "caption": "Біздің үйдегі құда, бауырлар бас қосуы. 2025 жыл, маусым",
+      "captionLines": [
+        "Біздің үйдегі құда, бауырлар бас қосуы. 2025 жыл, маусым"
+      ]
+    },
+    {
+      "id": "archive-p103-2",
+      "category": "archive",
+      "path": "/images/archive/archive-p103-2.jpg",
+      "filePath": "/images/archive/archive-p103-2.jpg",
+      "relativePath": "public/images/archive/archive-p103-2.jpg",
+      "pageRenderPath": "/images/pages/page-103.png",
+      "pdfPage": 103,
+      "printedPage": 103,
+      "imageIndexOnPage": 2,
+      "width": 1267,
+      "height": 768,
+      "format": "jpg",
+      "xref": 232,
+      "bbox": [
+        0.0,
+        285.05,
+        426.05,
+        543.5
+      ],
+      "caption": "Әсиякул анамның бауырлары – нағашылар",
+      "captionLines": [
+        "Әсиякул анамның бауырлары – нағашылар"
+      ]
+    },
+    {
+      "id": "archive-p104-1",
+      "category": "archive",
+      "path": "/images/archive/archive-p104-1.jpg",
+      "filePath": "/images/archive/archive-p104-1.jpg",
+      "relativePath": "public/images/archive/archive-p104-1.jpg",
+      "pageRenderPath": "/images/pages/page-104.png",
+      "pdfPage": 104,
+      "printedPage": 104,
+      "imageIndexOnPage": 1,
+      "width": 853,
+      "height": 463,
+      "format": "jpg",
+      "xref": 235,
+      "bbox": [
+        0.0,
+        -0.05,
+        426.05,
+        231.2
+      ],
+      "caption": "Әкем Дүсенбайдың інісі Әбілда ағамыздың ұл-қыздары",
+      "captionLines": [
+        "Әкем Дүсенбайдың інісі Әбілда ағамыздың ұл-қыздары"
+      ]
+    },
+    {
+      "id": "archive-p104-2",
+      "category": "archive",
+      "path": "/images/archive/archive-p104-2.jpg",
+      "filePath": "/images/archive/archive-p104-2.jpg",
+      "relativePath": "public/images/archive/archive-p104-2.jpg",
+      "pageRenderPath": "/images/pages/page-104.png",
+      "pdfPage": 104,
+      "printedPage": 104,
+      "imageIndexOnPage": 2,
+      "width": 1584,
+      "height": 885,
+      "format": "jpg",
+      "xref": 236,
+      "bbox": [
+        0.0,
+        272.4,
+        426.05,
+        510.4
+      ],
+      "caption": "Тұңғыш немерем Аружанның мектепті “Алтын белгімен” бітірген сәті. 264 мектеп-лицей директоры Бек Тумурзаев, ғылыми жетекшісі Бақыт Қалиев. Қызылорда. Маусым, 2023 жыл.",
+      "captionLines": [
+        "Тұңғыш немерем Аружанның мектепті “Алтын белгімен”",
+        "бітірген сәті. 264 мектеп-лицей директоры Бек Тумурзаев,",
+        "ғылыми жетекшісі Бақыт Қалиев.",
+        "Қызылорда. Маусым, 2023 жыл."
+      ]
+    },
+    {
+      "id": "archive-p105-1",
+      "category": "archive",
+      "path": "/images/archive/archive-p105-1.jpg",
+      "filePath": "/images/archive/archive-p105-1.jpg",
+      "relativePath": "public/images/archive/archive-p105-1.jpg",
+      "pageRenderPath": "/images/pages/page-105.png",
+      "pdfPage": 105,
+      "printedPage": 105,
+      "imageIndexOnPage": 1,
+      "width": 1267,
+      "height": 950,
+      "format": "jpg",
+      "xref": 239,
+      "bbox": [
+        0.0,
+        159.3,
+        426.05,
+        478.75
+      ],
+      "caption": "Серик, Қанағат, Ибадулла. Батуми, тамыз, 2017 жыл",
+      "captionLines": [
+        "Серик, Қанағат, Ибадулла.",
+        "Батуми, тамыз, 2017 жыл"
+      ]
+    },
+    {
+      "id": "archive-p106-1",
+      "category": "archive",
+      "path": "/images/archive/archive-p106-1.jpg",
+      "filePath": "/images/archive/archive-p106-1.jpg",
+      "relativePath": "public/images/archive/archive-p106-1.jpg",
+      "pageRenderPath": "/images/pages/page-106.png",
+      "pdfPage": 106,
+      "printedPage": 106,
+      "imageIndexOnPage": 1,
+      "width": 1267,
+      "height": 1267,
+      "format": "jpg",
+      "xref": 242,
+      "bbox": [
+        0.05,
+        86.45,
+        426.1,
+        512.5
+      ],
+      "caption": "Астана қаласының әкімі Нәлібаев Нұрлыбек Мәшбекұлының қабылдауында. Астана қаласы. Желтоқсан. 2026 жыл.",
+      "captionLines": [
+        "Астана қаласының әкімі",
+        "Нәлібаев Нұрлыбек Мәшбекұлының қабылдауында.",
+        "Астана қаласы. Желтоқсан. 2026 жыл."
+      ]
+    },
+    {
+      "id": "archive-p107-1",
+      "category": "archive",
+      "path": "/images/archive/archive-p107-1.jpg",
+      "filePath": "/images/archive/archive-p107-1.jpg",
+      "relativePath": "public/images/archive/archive-p107-1.jpg",
+      "pageRenderPath": "/images/pages/page-107.png",
+      "pdfPage": 107,
+      "printedPage": 107,
+      "imageIndexOnPage": 1,
+      "width": 1092,
+      "height": 713,
+      "format": "jpg",
+      "xref": 245,
+      "bbox": [
+        -0.0,
+        179.6,
+        426.05,
+        457.8
+      ],
+      "caption": "63 жасқа толуға орай автокөлік сыйлаған достарға ризашылық білдіру сәтінен. Қызылорда. 10 қаңтар 2020 ж.",
+      "captionLines": [
+        "63 жасқа толуға орай автокөлік сыйлаған достарға",
+        "ризашылық білдіру сәтінен.",
+        "Қызылорда. 10 қаңтар 2020 ж."
+      ]
+    },
+    {
+      "id": "archive-p108-1",
+      "category": "archive",
+      "path": "/images/archive/archive-p108-1.jpg",
+      "filePath": "/images/archive/archive-p108-1.jpg",
+      "relativePath": "public/images/archive/archive-p108-1.jpg",
+      "pageRenderPath": "/images/pages/page-108.png",
+      "pdfPage": 108,
+      "printedPage": 108,
+      "imageIndexOnPage": 1,
+      "width": 1600,
+      "height": 1066,
+      "format": "jpg",
+      "xref": 248,
+      "bbox": [
+        0.0,
+        176.95,
+        426.05,
+        460.8
+      ],
+      "caption": "Мемлекет басшысы Қасым-Жомарт Тоқаевтың “Парасат” орденін тапсыруы. Ұлттық құрылтайдың бесінші отырысы. Қызылорда қаласы. 20 қаңтар 2026 жыл.",
+      "captionLines": [
+        "Мемлекет басшысы Қасым-Жомарт Тоқаевтың",
+        "“Парасат” орденін тапсыруы.",
+        "Ұлттық құрылтайдың бесінші отырысы.",
+        "Қызылорда қаласы. 20 қаңтар 2026 жыл."
+      ]
+    },
+    {
+      "id": "archive-p109-1",
+      "category": "archive",
+      "path": "/images/archive/archive-p109-1.jpg",
+      "filePath": "/images/archive/archive-p109-1.jpg",
+      "relativePath": "public/images/archive/archive-p109-1.jpg",
+      "pageRenderPath": "/images/pages/page-109.png",
+      "pdfPage": 109,
+      "printedPage": 109,
+      "imageIndexOnPage": 1,
+      "width": 1202,
+      "height": 901,
+      "format": "jpg",
+      "xref": 251,
+      "bbox": [
+        0.0,
+        159.3,
+        426.05,
+        478.7
+      ],
+      "caption": "Қызылорда облысының әкімі Қуандықов Болатбек Баянұлының “Құрмет” орденін табыстау сәті. 2011 жыл. Желтоқсан айы.",
+      "captionLines": [
+        "Қызылорда облысының әкімі",
+        "Қуандықов Болатбек Баянұлының “Құрмет” орденін",
+        "табыстау сәті. 2011 жыл. Желтоқсан айы."
+      ]
+    },
+    {
+      "id": "archive-p110-1",
+      "category": "archive",
+      "path": "/images/archive/archive-p110-1.jpg",
+      "filePath": "/images/archive/archive-p110-1.jpg",
+      "relativePath": "public/images/archive/archive-p110-1.jpg",
+      "pageRenderPath": "/images/pages/page-110.png",
+      "pdfPage": 110,
+      "printedPage": 110,
+      "imageIndexOnPage": 1,
+      "width": 1241,
+      "height": 673,
+      "format": "jpg",
+      "xref": 254,
+      "bbox": [
+        0.0,
+        0.3,
+        426.05,
+        231.3
+      ],
+      "caption": "Әрбір өңірдің бас қалаларының мәслихат төрағалары, Тараз қаласы әкімі Орынбеков Бақытжан Әмірбекұлымен. Тараз қаласы, 24 сәуір, 2026 жыл.",
+      "captionLines": [
+        "Әрбір өңірдің бас қалаларының мәслихат төрағалары,",
+        "Тараз қаласы әкімі Орынбеков Бақытжан",
+        "Әмірбекұлымен. Тараз қаласы, 24 сәуір, 2026 жыл."
+      ]
+    },
+    {
+      "id": "archive-p110-2",
+      "category": "archive",
+      "path": "/images/archive/archive-p110-2.jpg",
+      "filePath": "/images/archive/archive-p110-2.jpg",
+      "relativePath": "public/images/archive/archive-p110-2.jpg",
+      "pageRenderPath": "/images/pages/page-110.png",
+      "pdfPage": 110,
+      "printedPage": 110,
+      "imageIndexOnPage": 2,
+      "width": 1267,
+      "height": 616,
+      "format": "jpg",
+      "xref": 255,
+      "bbox": [
+        0.0,
+        309.1,
+        426.05,
+        516.25
+      ],
+      "caption": "“Нұр Отан” партиясының Қызылорда облыстық филиалы төрағасының бірінші орынбасары қызметінде. 2016–2019 жж.",
+      "captionLines": [
+        "“Нұр Отан” партиясының Қызылорда облыстық",
+        "филиалы төрағасының бірінші орынбасары қызметінде.",
+        "2016–2019 жж."
+      ]
+    },
+    {
+      "id": "archive-p111-1",
+      "category": "archive",
+      "path": "/images/archive/archive-p111-1.jpg",
+      "filePath": "/images/archive/archive-p111-1.jpg",
+      "relativePath": "public/images/archive/archive-p111-1.jpg",
+      "pageRenderPath": "/images/pages/page-111.png",
+      "pdfPage": 111,
+      "printedPage": 111,
+      "imageIndexOnPage": 1,
+      "width": 987,
+      "height": 658,
+      "format": "jpg",
+      "xref": 258,
+      "bbox": [
+        0.0,
+        176.75,
+        426.05,
+        460.8
+      ],
+      "caption": "Пединститут. Физмат факультеті. 335 группа. Қызылорда. 1975–1979 жж.",
+      "captionLines": [
+        "Пединститут. Физмат факультеті. 335 группа.",
+        "Қызылорда. 1975–1979 жж."
+      ]
+    },
+    {
+      "id": "archive-p112-1",
+      "category": "archive",
+      "path": "/images/archive/archive-p112-1.jpg",
+      "filePath": "/images/archive/archive-p112-1.jpg",
+      "relativePath": "public/images/archive/archive-p112-1.jpg",
+      "pageRenderPath": "/images/pages/page-112.png",
+      "pdfPage": 112,
+      "printedPage": 112,
+      "imageIndexOnPage": 1,
+      "width": 1267,
+      "height": 675,
+      "format": "jpg",
+      "xref": 261,
+      "bbox": [
+        0.0,
+        0.05,
+        426.05,
+        226.9
+      ],
+      "caption": "1974 жылғы 10 Ы. Алтынсарин атындағы орта мектеп түлектері, кластас достар.",
+      "captionLines": [
+        "1974 жылғы 10 Ы. Алтынсарин атындағы орта мектеп",
+        "түлектері, кластас достар."
+      ]
+    },
+    {
+      "id": "archive-p112-2",
+      "category": "archive",
+      "path": "/images/archive/archive-p112-2.jpg",
+      "filePath": "/images/archive/archive-p112-2.jpg",
+      "relativePath": "public/images/archive/archive-p112-2.jpg",
+      "pageRenderPath": "/images/pages/page-112.png",
+      "pdfPage": 112,
+      "printedPage": 112,
+      "imageIndexOnPage": 2,
+      "width": 1267,
+      "height": 713,
+      "format": "jpg",
+      "xref": 262,
+      "bbox": [
+        -1.0,
+        296.5,
+        425.05,
+        536.3
+      ],
+      "caption": "Апамыз Мира Құрманбекқызымен құдалықта.",
+      "captionLines": [
+        "Апамыз Мира Құрманбекқызымен құдалықта."
+      ]
+    },
+    {
+      "id": "archive-p113-1",
+      "category": "archive",
+      "path": "/images/archive/archive-p113-1.jpg",
+      "filePath": "/images/archive/archive-p113-1.jpg",
+      "relativePath": "public/images/archive/archive-p113-1.jpg",
+      "pageRenderPath": "/images/pages/page-113.png",
+      "pdfPage": 113,
+      "printedPage": 113,
+      "imageIndexOnPage": 1,
+      "width": 1267,
+      "height": 810,
+      "format": "jpg",
+      "xref": 265,
+      "bbox": [
+        0.0,
+        182.55,
+        426.05,
+        454.95
+      ],
+      "caption": "VIII шақырылымдағы қалалық мәслихат депутаттары Қызылорда қаласының әкімі Нұржан Ахатовпен. Қызылорда. Қыркүйек. 2026 ж.",
+      "captionLines": [
+        "VIII шақырылымдағы қалалық мәслихат депутаттары",
+        "Қызылорда қаласының әкімі Нұржан Ахатовпен.",
+        "Қызылорда. Қыркүйек. 2026 ж."
+      ]
+    },
+    {
+      "id": "author-p114-1",
+      "category": "author",
+      "path": "/images/authors/author-p114-1.jpg",
+      "filePath": "/images/authors/author-p114-1.jpg",
+      "relativePath": "public/images/authors/author-p114-1.jpg",
+      "pageRenderPath": "/images/pages/page-114.png",
+      "pdfPage": 114,
+      "printedPage": 114,
+      "imageIndexOnPage": 1,
+      "width": 440,
+      "height": 551,
+      "format": "jpg",
+      "xref": 268,
+      "bbox": [
+        34.25,
+        103.0,
+        193.0,
+        301.45
+      ],
+      "caption": "АМАНТАЙ ШӘРІП — ҚР ҰҒА академигі, филология ғылымдарының докторы, ҚР еңбек сіңірген қайраткері",
+      "captionLines": [
+        "АМАНТАЙ ШӘРІП",
+        "ҚР ҰҒА академигі,",
+        "филология ғылымдарының",
+        "докторы, ҚР еңбек сіңірген",
+        "қайраткері",
+        "Адамгершілік аксиомасы"
+      ],
+      "authorName": "АМАНТАЙ ШӘРІП",
+      "authorRole": "ҚР ҰҒА академигі, филология ғылымдарының докторы, ҚР еңбек сіңірген қайраткері",
+      "essayTitle": "Адамгершілік аксиомасы"
+    },
+    {
+      "id": "author-p127-1",
+      "category": "author",
+      "path": "/images/authors/author-p127-1.jpg",
+      "filePath": "/images/authors/author-p127-1.jpg",
+      "relativePath": "public/images/authors/author-p127-1.jpg",
+      "pageRenderPath": "/images/pages/page-127.png",
+      "pdfPage": 127,
+      "printedPage": 127,
+      "imageIndexOnPage": 1,
+      "width": 425,
+      "height": 567,
+      "format": "jpg",
+      "xref": 295,
+      "bbox": [
+        59.55,
+        62.35,
+        212.6,
+        266.5
+      ],
+      "caption": "СЕРІК САЛАВАТҰЛЫ ҚОЖАНИЯЗОВ — Қазақстан Республикасы Құрылтайының бірінші шақырылым депутаты",
+      "captionLines": [
+        "СЕРІК САЛАВАТҰЛЫ",
+        "ҚОЖАНИЯЗОВ",
+        "Қазақстан Республикасы",
+        "Құрылтайының бірінші",
+        "шақырылым депутаты"
+      ],
+      "authorName": "СЕРІК САЛАВАТҰЛЫ ҚОЖАНИЯЗОВ",
+      "authorRole": "Қазақстан Республикасы Құрылтайының бірінші шақырылым депутаты",
+      "essayTitle": null
+    },
+    {
+      "id": "author-p134-1",
+      "category": "author",
+      "path": "/images/authors/author-p134-1.jpg",
+      "filePath": "/images/authors/author-p134-1.jpg",
+      "relativePath": "public/images/authors/author-p134-1.jpg",
+      "pageRenderPath": "/images/pages/page-134.png",
+      "pdfPage": 134,
+      "printedPage": 134,
+      "imageIndexOnPage": 1,
+      "width": 451,
+      "height": 676,
+      "format": "jpg",
+      "xref": 317,
+      "bbox": [
+        34.0,
+        62.35,
+        196.45,
+        306.05
+      ],
+      "caption": "РУСЛАН РҮСТЕМОВ — Қызылорда облыстық мәслихат төрағасы",
+      "captionLines": [
+        "РУСЛАН РҮСТЕМОВ",
+        "Қызылорда облыстық",
+        "мәслихат төрағасы",
+        "Өнегелі өмір өлшемі"
+      ],
+      "authorName": "РУСЛАН РҮСТЕМОВ",
+      "authorRole": "Қызылорда облыстық мәслихат төрағасы",
+      "essayTitle": "Өнегелі өмір өлшемі"
+    },
+    {
+      "id": "author-p147-1",
+      "category": "author",
+      "path": "/images/authors/author-p147-1.jpg",
+      "filePath": "/images/authors/author-p147-1.jpg",
+      "relativePath": "public/images/authors/author-p147-1.jpg",
+      "pageRenderPath": "/images/pages/page-147.png",
+      "pdfPage": 147,
+      "printedPage": 147,
+      "imageIndexOnPage": 1,
+      "width": 449,
+      "height": 551,
+      "format": "jpg",
+      "xref": 344,
+      "bbox": [
+        59.55,
+        62.35,
+        221.4,
+        260.8
+      ],
+      "caption": "КЕНЖЕБЕК ОЛЖАБАЙ — Тараз қалалық мәслихатының төрағасы, «Құрмет орденінің» иегері, сыйлас досы",
+      "captionLines": [
+        "КЕНЖЕБЕК ОЛЖАБАЙ",
+        "Тараз қалалық",
+        "мәслихатының төрағасы,",
+        "«Құрмет орденінің»",
+        "иегері, сыйлас досы",
+        "Бәйтерек болмысты ел",
+        "ағасы…"
+      ],
+      "authorName": "КЕНЖЕБЕК ОЛЖАБАЙ",
+      "authorRole": "Тараз қалалық мәслихатының төрағасы, «Құрмет орденінің» иегері, сыйлас досы",
+      "essayTitle": "Бәйтерек болмысты ел ағасы…"
+    },
+    {
+      "id": "author-p157-1",
+      "category": "author",
+      "path": "/images/authors/author-p157-1.jpg",
+      "filePath": "/images/authors/author-p157-1.jpg",
+      "relativePath": "public/images/authors/author-p157-1.jpg",
+      "pageRenderPath": "/images/pages/page-157.png",
+      "pdfPage": 157,
+      "printedPage": 157,
+      "imageIndexOnPage": 1,
+      "width": 417,
+      "height": 559,
+      "format": "jpg",
+      "xref": 365,
+      "bbox": [
+        59.55,
+        62.35,
+        209.8,
+        263.6
+      ],
+      "caption": "ҚАБДЕШ ШАҒЫРҰЛЫ — Қазақстан Журналистер одағының мүшесі",
+      "captionLines": [
+        "ҚАБДЕШ ШАҒЫРҰЛЫ",
+        "Қазақстан Журналистер",
+        "одағының мүшесі"
+      ],
+      "authorName": "ҚАБДЕШ ШАҒЫРҰЛЫ",
+      "authorRole": "Қазақстан Журналистер одағының мүшесі",
+      "essayTitle": null
+    },
+    {
+      "id": "author-p170-1",
+      "category": "author",
+      "path": "/images/authors/author-p170-1.jpg",
+      "filePath": "/images/authors/author-p170-1.jpg",
+      "relativePath": "public/images/authors/author-p170-1.jpg",
+      "pageRenderPath": "/images/pages/page-170.png",
+      "pdfPage": 170,
+      "printedPage": 170,
+      "imageIndexOnPage": 1,
+      "width": 433,
+      "height": 664,
+      "format": "jpg",
+      "xref": 392,
+      "bbox": [
+        34.0,
+        62.35,
+        189.9,
+        301.4
+      ],
+      "caption": "БАҚЫТ ҚАЛИЕВ — Сыныптас досы, Қорқыт Ата атындағы Қызылорда университетінің профессоры, техника ғылымдарының кандидаты",
+      "captionLines": [
+        "БАҚЫТ ҚАЛИЕВ",
+        "Сыныптас досы, Қорқыт",
+        "Ата атындағы Қызылорда",
+        "университетінің профес-",
+        "соры, техника ғылымдары-",
+        "ның кандидаты",
+        "Болмысы бөлек Ағыбай!"
+      ],
+      "authorName": "БАҚЫТ ҚАЛИЕВ",
+      "authorRole": "Сыныптас досы, Қорқыт Ата атындағы Қызылорда университетінің профессоры, техника ғылымдарының кандидаты",
+      "essayTitle": "Болмысы бөлек Ағыбай!"
+    },
+    {
+      "id": "author-p180-1",
+      "category": "author",
+      "path": "/images/authors/author-p180-1.jpg",
+      "filePath": "/images/authors/author-p180-1.jpg",
+      "relativePath": "public/images/authors/author-p180-1.jpg",
+      "pageRenderPath": "/images/pages/page-180.png",
+      "pdfPage": 180,
+      "printedPage": 180,
+      "imageIndexOnPage": 1,
+      "width": 449,
+      "height": 502,
+      "format": "jpg",
+      "xref": 413,
+      "bbox": [
+        34.0,
+        62.35,
+        195.85,
+        243.15
+      ],
+      "caption": "АБДУАЛИЕВА АЛТЫН ОМАРҚЫЗЫ — Группаласы, Қызылорда қаласы",
+      "captionLines": [
+        "АБДУАЛИЕВА АЛТЫН",
+        "ОМАРҚЫЗЫ",
+        "Группаласы, Қызылорда",
+        "қаласы",
+        "Студенттік шақтан",
+        "басталған азаматтық",
+        "болмыс"
+      ],
+      "authorName": "АБДУАЛИЕВА АЛТЫН ОМАРҚЫЗЫ",
+      "authorRole": "Группаласы, Қызылорда қаласы",
+      "essayTitle": "Студенттік шақтан басталған азаматтық болмыс"
+    },
+    {
+      "id": "author-p188-1",
+      "category": "author",
+      "path": "/images/authors/author-p188-1.jpg",
+      "filePath": "/images/authors/author-p188-1.jpg",
+      "relativePath": "public/images/authors/author-p188-1.jpg",
+      "pageRenderPath": "/images/pages/page-188.png",
+      "pdfPage": 188,
+      "printedPage": 188,
+      "imageIndexOnPage": 1,
+      "width": 450,
+      "height": 563,
+      "format": "jpg",
+      "xref": 430,
+      "bbox": [
+        34.0,
+        62.35,
+        196.15,
+        265.1
+      ],
+      "caption": "СМАЙЛОВА САРСЕНКҮЛ — Қызылжарма ауылының Қоғамдық Кеңес төрайымы",
+      "captionLines": [
+        "СМАЙЛОВА",
+        "САРСЕНКҮЛ",
+        "Қызылжарма ауылының",
+        "Қоғамдық Кеңес",
+        "төрайымы",
+        "Көргені көп, көш",
+        "бастаған Азамат!"
+      ],
+      "authorName": "СМАЙЛОВА САРСЕНКҮЛ",
+      "authorRole": "Қызылжарма ауылының Қоғамдық Кеңес төрайымы",
+      "essayTitle": "Көргені көп, көш бастаған Азамат!"
+    },
+    {
+      "id": "author-p197-1",
+      "category": "author",
+      "path": "/images/authors/author-p197-1.jpg",
+      "filePath": "/images/authors/author-p197-1.jpg",
+      "relativePath": "public/images/authors/author-p197-1.jpg",
+      "pageRenderPath": "/images/pages/page-197.png",
+      "pdfPage": 197,
+      "printedPage": 197,
+      "imageIndexOnPage": 1,
+      "width": 450,
+      "height": 566,
+      "format": "jpg",
+      "xref": 449,
+      "bbox": [
+        59.55,
+        62.35,
+        221.7,
+        266.2
+      ],
+      "caption": "ЕРНАЗАРОВ ҚАЙРАТ ШАРШЫБЕКҰЛЫ — Ата-баба аманаты: ілім мен ізгіліктің ізі",
+      "captionLines": [
+        "ЕРНАЗАРОВ ҚАЙРАТ",
+        "ШАРШЫБЕКҰЛЫ",
+        "Ата-баба аманаты: ілім",
+        "мен ізгіліктің ізі"
+      ],
+      "authorName": "ЕРНАЗАРОВ ҚАЙРАТ ШАРШЫБЕКҰЛЫ",
+      "authorRole": null,
+      "essayTitle": "Ата-баба аманаты: ілім мен ізгіліктің ізі"
+    }
+  ]
+}

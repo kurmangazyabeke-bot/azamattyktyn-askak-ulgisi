@@ -1,0 +1,421 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF8F5;
+    color: #16263B;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #FAF8F5;
+    color: #16263B;
+    overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+/* ========================================================================= */
+/* 3D INTERACTIVE HARDCOVER BOOK (FRONT + SPINE + BACK FLIP)                 */
+/* ========================================================================= */
+.book-stage {
+  perspective: 1600px;
+}
+
+.book-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  transform: rotateY(-12deg) rotateX(2deg);
+}
+
+.book-stage:hover .book-3d:not(.book-flipped) {
+  transform: rotateY(-5deg) rotateX(0deg) translateY(-4px);
+}
+
+.book-3d.book-flipped {
+  transform: rotateY(-180deg);
+}
+
+.book-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.book-front {
+  transform: translateZ(16px);
+  border-radius: 3px 10px 10px 3px;
+  box-shadow:
+    0 26px 52px -14px rgba(14, 25, 40, 0.34),
+    0 10px 24px -8px rgba(14, 25, 40, 0.2);
+}
+
+.book-back {
+  position: absolute;
+  inset: 0;
+  transform: rotateY(180deg) translateZ(16px);
+  border-radius: 10px 3px 3px 10px;
+  box-shadow:
+    0 26px 52px -14px rgba(14, 25, 40, 0.34),
+    0 10px 24px -8px rgba(14, 25, 40, 0.2);
+}
+
+.book-spine-3d {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 32px;
+  transform-origin: left center;
+  transform: rotateY(-90deg) translateX(-16px);
+  background-color: #072040;
+  box-shadow: inset -4px 0 10px rgba(0, 0, 0, 0.35);
+}
+
+.book-pages-edge {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  right: 0;
+  width: 28px;
+  transform-origin: right center;
+  transform: rotateY(90deg) translateX(14px);
+  background: repeating-linear-gradient(
+    90deg,
+    #f6f2e9 0px,
+    #f6f2e9 2px,
+    #dfd6c5 2px,
+    #dfd6c5 3px
+  );
+  box-shadow: inset 0 0 8px rgba(22, 38, 59, 0.16);
+}
+
+/* Subtle glossy cover sheen */
+.book-sheen {
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.04) 28%,
+    rgba(0, 0, 0, 0) 55%,
+    rgba(14, 25, 40, 0.08) 100%
+  );
+}
+
+/* ========================================================================= */
+/* SMOOTH PAGE-TURN & ROUTE TRANSITION ANIMATIONS                            */
+/* ========================================================================= */
+@keyframes routeEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.995);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bookTurnNext {
+  0% {
+    opacity: 0;
+    transform: perspective(1400px) rotateY(-14deg) translateX(36px);
+    transform-origin: left center;
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) rotateY(0deg) translateX(0);
+    transform-origin: left center;
+  }
+}
+
+@keyframes bookTurnPrev {
+  0% {
+    opacity: 0;
+    transform: perspective(1400px) rotateY(14deg) translateX(-36px);
+    transform-origin: right center;
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1400px) rotateY(0deg) translateX(0);
+    transform-origin: right center;
+  }
+}
+
+@keyframes modeReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-route-enter {
+  animation: routeEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-page-next {
+  animation: bookTurnNext 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-page-prev {
+  animation: bookTurnPrev 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-mode-reveal {
+  animation: modeReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Subtle paper grain background pattern for academic sections */
+.academic-pattern {
+  background-image: radial-gradient(rgba(197, 155, 39, 0.09) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+/* ========================================================================= */
+/* REALISTIC LINED BOOK PAGE & 3D PHYSICAL PAGE-FLIP ANIMATION               */
+/* ========================================================================= */
+.book-leaf-stage {
+  perspective: 2200px;
+  position: relative;
+}
+
+/* Stacked pages thickness illusion beneath the active paper leaf */
+.book-stack-shadow {
+  position: relative;
+  border-radius: 3px 12px 12px 3px;
+  box-shadow:
+    /* Book spine left shadow */
+    inset 18px 0 28px -18px rgba(22, 38, 59, 0.22),
+    /* Stacked paper edges on the right */
+    3px 2px 0 0 #f2ece0,
+    4px 2px 0 0 rgba(22, 38, 59, 0.14),
+    7px 4px 0 0 #ebe4d5,
+    8px 4px 0 0 rgba(22, 38, 59, 0.12),
+    11px 6px 0 0 #e4dbc9,
+    12px 6px 0 0 rgba(22, 38, 59, 0.1),
+    /* Soft desk drop shadow */
+    0 24px 50px -16px rgba(14, 25, 40, 0.28),
+    0 8px 20px -6px rgba(14, 25, 40, 0.14);
+}
+
+.book-stack-shadow-dark {
+  position: relative;
+  border-radius: 3px 12px 12px 3px;
+  box-shadow:
+    inset 18px 0 28px -18px rgba(0, 0, 0, 0.45),
+    3px 2px 0 0 #1b2f47,
+    4px 2px 0 0 rgba(197, 155, 39, 0.16),
+    7px 4px 0 0 #15263b,
+    8px 4px 0 0 rgba(197, 155, 39, 0.12),
+    0 24px 50px -16px rgba(0, 0, 0, 0.55);
+}
+
+/* Horizontal ruled writing lines synced to exact text line-height (--line-step) */
+.lined-paper-light {
+  background-color: #fffdf8;
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 44px,
+      rgba(197, 155, 39, 0.28) 44px,
+      rgba(197, 155, 39, 0.28) 45px,
+      transparent 45px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent calc(var(--line-step, 32px) - 1px),
+      rgba(22, 38, 59, 0.11) calc(var(--line-step, 32px) - 1px),
+      rgba(22, 38, 59, 0.11) var(--line-step, 32px)
+    );
+  background-position: 0 0, 0 0.25em;
+}
+
+.lined-paper-sepia {
+  background-color: #f6eedc;
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 44px,
+      rgba(176, 120, 48, 0.28) 44px,
+      rgba(176, 120, 48, 0.28) 45px,
+      transparent 45px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent calc(var(--line-step, 32px) - 1px),
+      rgba(92, 64, 38, 0.14) calc(var(--line-step, 32px) - 1px),
+      rgba(92, 64, 38, 0.14) var(--line-step, 32px)
+    );
+  background-position: 0 0, 0 0.25em;
+}
+
+.lined-paper-dark {
+  background-color: #192b42;
+  background-image:
+    linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 44px,
+      rgba(197, 155, 39, 0.24) 44px,
+      rgba(197, 155, 39, 0.24) 45px,
+      transparent 45px
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent calc(var(--line-step, 32px) - 1px),
+      rgba(243, 239, 232, 0.1) calc(var(--line-step, 32px) - 1px),
+      rgba(243, 239, 232, 0.1) var(--line-step, 32px)
+    );
+  background-position: 0 0, 0 0.25em;
+}
+
+@media (max-width: 640px) {
+  .book-3d {
+    transform: rotateY(-6deg) rotateX(1deg);
+  }
+  .book-stack-shadow {
+    box-shadow:
+      inset 10px 0 18px -12px rgba(22, 38, 59, 0.2),
+      2px 2px 0 0 #f2ece0,
+      3px 2px 0 0 rgba(22, 38, 59, 0.14),
+      5px 4px 0 0 #ebe4d5,
+      0 14px 32px -12px rgba(14, 25, 40, 0.24);
+  }
+  .book-stack-shadow-dark {
+    box-shadow:
+      inset 10px 0 18px -12px rgba(0, 0, 0, 0.4),
+      2px 2px 0 0 #1b2f47,
+      4px 4px 0 0 #15263b,
+      0 14px 32px -12px rgba(0, 0, 0, 0.5);
+  }
+  .lined-paper-light {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent calc(var(--line-step, 32px) - 1px),
+      rgba(22, 38, 59, 0.11) calc(var(--line-step, 32px) - 1px),
+      rgba(22, 38, 59, 0.11) var(--line-step, 32px)
+    );
+  }
+  .lined-paper-sepia {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent calc(var(--line-step, 32px) - 1px),
+      rgba(92, 64, 38, 0.14) calc(var(--line-step, 32px) - 1px),
+      rgba(92, 64, 38, 0.14) var(--line-step, 32px)
+    );
+  }
+  .lined-paper-dark {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent calc(var(--line-step, 32px) - 1px),
+      rgba(243, 239, 232, 0.1) calc(var(--line-step, 32px) - 1px),
+      rgba(243, 239, 232, 0.1) var(--line-step, 32px)
+    );
+  }
+}
+
+/* Realistic 3D page-turn keyframes around the left spine */
+@keyframes realFlipNext {
+  0% {
+    transform: rotateY(0deg);
+    box-shadow: 0 12px 30px rgba(14, 25, 40, 0.18);
+    opacity: 1;
+  }
+  35% {
+    box-shadow: -18px 20px 44px rgba(14, 25, 40, 0.34);
+    opacity: 1;
+  }
+  75% {
+    opacity: 0.92;
+  }
+  100% {
+    transform: rotateY(-165deg);
+    box-shadow: -6px 10px 24px rgba(14, 25, 40, 0.12);
+    opacity: 0;
+  }
+}
+
+@keyframes realFlipPrev {
+  0% {
+    transform: rotateY(-165deg);
+    box-shadow: -6px 10px 24px rgba(14, 25, 40, 0.12);
+    opacity: 0.15;
+  }
+  40% {
+    box-shadow: -18px 20px 44px rgba(14, 25, 40, 0.32);
+    opacity: 1;
+  }
+  100% {
+    transform: rotateY(0deg);
+    box-shadow: 0 12px 30px rgba(14, 25, 40, 0.18);
+    opacity: 1;
+  }
+}
+
+.leaf-flipping-next {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  animation: realFlipNext 0.62s cubic-bezier(0.37, 0.01, 0.24, 1) forwards;
+}
+
+.leaf-flipping-prev {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  animation: realFlipPrev 0.62s cubic-bezier(0.37, 0.01, 0.24, 1) forwards;
+}
+
+/* Subtle bottom-right dog-ear page curl cue on hover */
+.page-curl-corner {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 44px;
+  height: 44px;
+  background: linear-gradient(
+    315deg,
+    rgba(22, 38, 59, 0.12) 0%,
+    rgba(22, 38, 59, 0.05) 48%,
+    rgba(255, 253, 248, 0.95) 50%,
+    rgba(229, 218, 198, 0.9) 55%,
+    transparent 62%
+  );
+  border-bottom-right-radius: 12px;
+  transition: width 0.25s ease, height 0.25s ease, opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.group\/rightzone:hover .page-curl-corner {
+  width: 64px;
+  height: 64px;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #FAF8F5;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(22, 38, 59, 0.18);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(22, 38, 59, 0.34);
+}
