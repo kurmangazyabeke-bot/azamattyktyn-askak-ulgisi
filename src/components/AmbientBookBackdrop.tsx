@@ -1,24 +1,24 @@
 import React from 'react';
 
-const GOLD_MOTES = [
-  { left: '6%', top: '78%', size: 7, dur: '15s', delay: '0s' },
-  { left: '14%', top: '42%', size: 5, dur: '18s', delay: '2.5s' },
-  { left: '22%', top: '86%', size: 6, dur: '14s', delay: '5s' },
-  { left: '34%', top: '65%', size: 4, dur: '19s', delay: '1.2s' },
-  { left: '48%', top: '88%', size: 5, dur: '16s', delay: '4s' },
-  { left: '64%', top: '72%', size: 6, dur: '17s', delay: '0.8s' },
-  { left: '76%', top: '84%', size: 7, dur: '15s', delay: '3.2s' },
-  { left: '84%', top: '48%', size: 5, dur: '20s', delay: '6s' },
-  { left: '92%', top: '75%', size: 6, dur: '16s', delay: '1.8s' },
-  { left: '9%', top: '24%', size: 5, dur: '21s', delay: '7s' },
-  { left: '88%', top: '22%', size: 6, dur: '18s', delay: '4.5s' },
+const DIGITAL_MOTES = [
+  { left: '6%', top: '78%', size: 6, dur: '15s', delay: '0s' },
+  { left: '15%', top: '42%', size: 5, dur: '18s', delay: '2.5s' },
+  { left: '24%', top: '86%', size: 5, dur: '14s', delay: '5s' },
+  { left: '36%', top: '65%', size: 4, dur: '19s', delay: '1.2s' },
+  { left: '50%', top: '88%', size: 5, dur: '16s', delay: '4s' },
+  { left: '66%', top: '72%', size: 5, dur: '17s', delay: '0.8s' },
+  { left: '78%', top: '84%', size: 6, dur: '15s', delay: '3.2s' },
+  { left: '85%', top: '46%', size: 4, dur: '20s', delay: '6s' },
+  { left: '92%', top: '74%', size: 5, dur: '16s', delay: '1.8s' },
+  { left: '9%', top: '24%', size: 4, dur: '21s', delay: '7s' },
+  { left: '88%', top: '22%', size: 5, dur: '18s', delay: '4.5s' },
 ];
 
 /**
- * Global ambient animated background layer rendered behind every page:
- * - Slowly rotating Kazakh ornamental gold filigree rosettes
- * - Gently drifting literary motifs (open book & calligraphy nib silhouettes)
- * - Floating golden diamond dust motes & warm light halos
+ * Global ambient animated background layer rendered across all pages:
+ * - Digital knowledge network & circuit constellations (digitalization)
+ * - Physics/science orbital atom & academic cap motifs (education)
+ * - Open digital book silhouette & floating golden pixel motes
  */
 export const AmbientBookBackdrop: React.FC = () => {
   return (
@@ -26,116 +26,196 @@ export const AmbientBookBackdrop: React.FC = () => {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-[25] overflow-hidden select-none"
     >
-      {/* Warm ambient breathing halos */}
-      <div className="animate-glow-pulse absolute -left-32 top-[12%] h-[420px] w-[420px] rounded-full bg-[#C59B27]/[0.06] blur-3xl" />
-      <div className="animate-glow-pulse absolute -right-32 bottom-[10%] h-[460px] w-[460px] rounded-full bg-[#16263B]/[0.05] blur-3xl" />
-
-      {/* Top-Left Slowly Rotating Kazakh Ornamental Rosette */}
+      {/* Top-Left: Digital Knowledge Network / Circuit Constellation */}
       <svg
-        viewBox="0 0 240 240"
-        className="animate-ornament-cw absolute -left-24 -top-24 h-[340px] w-[340px] text-[#C59B27] opacity-[0.07] sm:h-[440px] sm:w-[440px]"
+        viewBox="0 0 360 300"
+        style={{
+          ['--drift-dur' as string]: '22s',
+          ['--drift-delay' as string]: '0s',
+        }}
+        className="animate-motif-drift absolute -left-8 top-12 h-[240px] w-[290px] text-[#C59B27] opacity-[0.09] sm:h-[300px] sm:w-[360px]"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
-        <circle cx="120" cy="120" r="108" stroke="currentColor" strokeWidth="1" strokeDasharray="4 6" />
-        <circle cx="120" cy="120" r="82" stroke="currentColor" strokeWidth="1.2" />
-        <circle cx="120" cy="120" r="46" stroke="currentColor" strokeWidth="1" />
-        {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => (
-          <g key={deg} transform={`rotate(${deg} 120 120)`}>
-            <path
-              d="M120 16 C132 36, 132 56, 120 74 C108 56, 108 36, 120 16 Z"
-              stroke="currentColor"
-              strokeWidth="1.3"
-            />
-            <path
-              d="M120 42 C128 38, 136 44, 133 52 C130 58, 122 57, 120 52"
-              stroke="currentColor"
-              strokeWidth="1.1"
-              strokeLinecap="round"
-            />
-            <path
-              d="M120 42 C112 38, 104 44, 107 52 C110 58, 118 57, 120 52"
-              stroke="currentColor"
-              strokeWidth="1.1"
-              strokeLinecap="round"
-            />
+        {/* Circuit / neural connections */}
+        <path
+          d="M28 54 L96 54 L134 92 L212 92 L254 50"
+          stroke="currentColor"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+        />
+        <path
+          d="M52 146 L112 146 L146 112 L204 170 L282 170"
+          stroke="currentColor"
+          strokeWidth="1.3"
+          strokeDasharray="4 4"
+        />
+        <path
+          d="M96 54 L112 146 M134 92 L146 112 M212 92 L204 170 M146 112 L94 226 L180 226"
+          stroke="currentColor"
+          strokeWidth="1.1"
+          opacity="0.75"
+        />
+        {/* Digital nodes */}
+        {[
+          [28, 54, 4.5],
+          [96, 54, 5.5],
+          [134, 92, 6],
+          [212, 92, 5.5],
+          [254, 50, 4],
+          [52, 146, 4.5],
+          [112, 146, 5],
+          [146, 112, 6.5],
+          [204, 170, 5.5],
+          [282, 170, 4],
+          [94, 226, 4.5],
+          [180, 226, 5],
+        ].map(([cx, cy, r], i) => (
+          <g key={i}>
+            <circle cx={cx} cy={cy} r={r} fill="currentColor" fillOpacity="0.22" stroke="currentColor" strokeWidth="1.3" />
+            <circle cx={cx} cy={cy} r={2} fill="currentColor" />
           </g>
         ))}
-        <path
-          d="M120 96 L144 120 L120 144 L96 120 Z"
+        {/* Subtle binary / code brackets */}
+        <path d="M236 122 L226 132 L236 142" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M254 122 L264 132 L254 142" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M248 119 L242 145" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      </svg>
+
+      {/* Bottom-Right: Science / Physics Orbital Atom & Digital Microchip */}
+      <svg
+        viewBox="0 0 320 320"
+        style={{
+          ['--drift-dur' as string]: '24s',
+          ['--drift-delay' as string]: '2s',
+        }}
+        className="animate-motif-drift absolute -bottom-10 -right-10 h-[250px] w-[250px] text-[#C59B27] opacity-[0.09] sm:h-[330px] sm:w-[330px]"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        {/* Physics / Education Atom Orbits */}
+        <ellipse
+          cx="175"
+          cy="175"
+          rx="105"
+          ry="40"
+          transform="rotate(-28 175 175)"
           stroke="currentColor"
           strokeWidth="1.4"
         />
+        <ellipse
+          cx="175"
+          cy="175"
+          rx="105"
+          ry="40"
+          transform="rotate(32 175 175)"
+          stroke="currentColor"
+          strokeWidth="1.4"
+        />
+        <ellipse
+          cx="175"
+          cy="175"
+          rx="105"
+          ry="40"
+          transform="rotate(90 175 175)"
+          stroke="currentColor"
+          strokeWidth="1.2"
+          strokeDasharray="5 5"
+        />
+        {/* Central microchip / nucleus */}
+        <rect
+          x="161"
+          y="161"
+          width="28"
+          height="28"
+          rx="5"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          fill="currentColor"
+          fillOpacity="0.16"
+        />
+        <circle cx="175" cy="175" r="4" fill="currentColor" />
+        {/* Orbiting electron / data nodes */}
+        <circle cx="94" cy="132" r="4.5" fill="currentColor" />
+        <circle cx="258" cy="214" r="4.5" fill="currentColor" />
+        <circle cx="175" cy="70" r="4" fill="currentColor" />
+        {/* Subtle circuit leads */}
+        <path
+          d="M52 246 L96 246 L118 224 M74 274 L126 274 L144 256"
+          stroke="currentColor"
+          strokeWidth="1.3"
+          strokeLinecap="round"
+        />
+        <circle cx="52" cy="246" r="3.5" fill="currentColor" />
+        <circle cx="74" cy="274" r="3.5" fill="currentColor" />
       </svg>
 
-      {/* Bottom-Right Counter-Rotating Kazakh Ornamental Rosette */}
+      {/* Left Peripheral Margin: Academic Graduation Cap (Education) */}
       <svg
-        viewBox="0 0 240 240"
-        className="animate-ornament-ccw absolute -bottom-28 -right-28 h-[360px] w-[360px] text-[#C59B27] opacity-[0.07] sm:h-[480px] sm:w-[480px]"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <circle cx="120" cy="120" r="110" stroke="currentColor" strokeWidth="1" strokeDasharray="3 7" />
-        <circle cx="120" cy="120" r="78" stroke="currentColor" strokeWidth="1.2" />
-        {[0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((deg) => (
-          <path
-            key={deg}
-            transform={`rotate(${deg} 120 120)`}
-            d="M120 22 L127 48 L120 68 L113 48 Z"
-            stroke="currentColor"
-            strokeWidth="1.1"
-          />
-        ))}
-        <circle cx="120" cy="120" r="24" stroke="currentColor" strokeWidth="1.3" />
-      </svg>
-
-      {/* Peripheral Drifting Open-Book Silhouette (Left Margin) */}
-      <svg
-        viewBox="0 0 120 90"
+        viewBox="0 0 120 96"
         style={{
           ['--drift-dur' as string]: '18s',
-          ['--drift-delay' as string]: '0s',
+          ['--drift-delay' as string]: '1s',
         }}
-        className="animate-motif-drift absolute left-[3%] top-[54%] hidden h-20 w-24 text-[#C59B27] opacity-[0.09] lg:block"
+        className="animate-motif-drift absolute left-[2.5%] top-[56%] hidden h-20 w-24 text-[#C59B27] opacity-[0.1] lg:block"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
         <path
-          d="M60 22 C44 12, 20 12, 8 20 L8 72 C20 64, 44 64, 60 76 C76 64, 100 64, 112 72 L112 20 C100 12, 76 12, 60 22 Z"
+          d="M60 16 L108 38 L60 60 L12 38 Z"
           stroke="currentColor"
           strokeWidth="1.8"
           strokeLinejoin="round"
+          fill="currentColor"
+          fillOpacity="0.08"
         />
-        <line x1="60" y1="22" x2="60" y2="76" stroke="currentColor" strokeWidth="1.6" />
-        <path d="M20 34 Q38 30 50 36" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
-        <path d="M20 46 Q38 42 50 48" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
-        <path d="M70 36 Q82 30 100 34" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
-        <path d="M70 48 Q82 42 100 46" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
+        <path
+          d="M30 47 V68 C30 75, 90 75, 90 68 V47"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+        />
+        <path
+          d="M108 38 V66"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+        />
+        <circle cx="108" cy="70" r="3.5" fill="currentColor" />
       </svg>
 
-      {/* Peripheral Drifting Fountain-Pen / Feather Quill Silhouette (Right Margin) */}
+      {/* Right Peripheral Margin: Digital E-Book / Tablet with Signal Nodes */}
       <svg
-        viewBox="0 0 100 100"
+        viewBox="0 0 120 96"
         style={{
-          ['--drift-dur' as string]: '21s',
-          ['--drift-delay' as string]: '3s',
+          ['--drift-dur' as string]: '20s',
+          ['--drift-delay' as string]: '3.5s',
         }}
-        className="animate-motif-drift absolute right-[3%] top-[34%] hidden h-20 w-20 text-[#C59B27] opacity-[0.09] lg:block"
+        className="animate-motif-drift absolute right-[2.5%] top-[34%] hidden h-20 w-24 text-[#C59B27] opacity-[0.1] lg:block"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
       >
+        {/* Open digital book */}
         <path
-          d="M84 14 C62 18, 40 34, 24 62 L18 82 L38 76 C66 60, 82 38, 84 14 Z"
+          d="M60 24 C45 15, 22 15, 12 22 L12 72 C22 65, 45 65, 60 76 C75 65, 98 65, 108 72 L108 22 C98 15, 75 15, 60 24 Z"
           stroke="currentColor"
           strokeWidth="1.8"
           strokeLinejoin="round"
         />
-        <path d="M18 82 L64 36" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
-        <path d="M14 86 Q28 84 42 88" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+        <line x1="60" y1="24" x2="60" y2="76" stroke="currentColor" strokeWidth="1.5" />
+        {/* Digital signal / circuit lines on pages */}
+        <path d="M22 36 H46 L50 40" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+        <path d="M22 48 H42" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+        <path d="M72 36 H96" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+        <path d="M72 48 H88 L94 42" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+        <circle cx="50" cy="40" r="2.2" fill="currentColor" />
+        <circle cx="94" cy="42" r="2.2" fill="currentColor" />
+        {/* Floating digital spark above book */}
+        <path d="M60 6 V14 M56 10 H64" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
       </svg>
 
-      {/* Floating Golden Diamond Dust Motes */}
-      {GOLD_MOTES.map((m, idx) => (
+      {/* Floating Golden Digital Pixel / Diamond Motes */}
+      {DIGITAL_MOTES.map((m, idx) => (
         <span
           key={idx}
           style={{
@@ -146,7 +226,7 @@ export const AmbientBookBackdrop: React.FC = () => {
             ['--mote-dur' as string]: m.dur,
             ['--mote-delay' as string]: m.delay,
           }}
-          className="animate-mote absolute rounded-[1.5px] bg-[#C59B27]/55 shadow-[0_0_8px_rgba(197,155,39,0.35)]"
+          className="animate-mote absolute rounded-[1.5px] bg-[#C59B27]/50 shadow-[0_0_8px_rgba(197,155,39,0.3)]"
         />
       ))}
     </div>
