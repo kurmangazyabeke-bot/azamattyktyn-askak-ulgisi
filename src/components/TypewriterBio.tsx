@@ -67,7 +67,7 @@ export const TypewriterBio: React.FC<TypewriterBioProps> = ({
     let rafId = 0;
     let lastTime = performance.now();
     let carry = 0;
-    const CHARS_PER_SEC = 105;
+    const CHARS_PER_SEC = 340;
 
     const tick = (now: number) => {
       const dt = Math.min(0.05, (now - lastTime) / 1000);
