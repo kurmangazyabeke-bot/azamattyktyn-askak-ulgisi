@@ -41,6 +41,7 @@ import { Navbar, type TopPageTab } from './Navbar';
 import { PhotoArchiveCarousel } from './PhotoArchiveCarousel';
 import { PhotoLightbox } from './PhotoLightbox';
 import { Reveal } from './Reveal';
+import { SectionDivider } from './SectionDivider';
 import { TypewriterBio } from './TypewriterBio';
 
 interface HomePageProps {
@@ -290,27 +291,25 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
+      {/* Sculpted Dome Arch Transition: Hero -> Biography */}
+      <SectionDivider
+        variant="arch-up"
+        topColor="#FAF8F5"
+        bottomColor="#0D223C"
+        showMedallion
+      />
+
       {/* ================================================================= */}
-      {/* 1.5 OFFICIAL HERO BIOGRAPHY SECTION (SEAMLESS GRADIENT BLEND)     */}
+      {/* 1.5 OFFICIAL HERO BIOGRAPHY SECTION (ARCHITECTURAL NAVY HALL)     */}
       {/* ================================================================= */}
-      <section className="relative overflow-hidden bg-[#0D223C] pb-28 pt-28 text-[#FAF8F5] sm:pb-36 sm:pt-36">
-        {/* Top seamless melt: Hero (#FAF8F5) -> Biography (#0D223C) */}
+      <section className="relative overflow-hidden bg-[#0D223C] py-10 text-[#FAF8F5] sm:py-16">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-28 bg-gradient-to-b from-[#FAF8F5] via-[#FAF8F5]/55 to-transparent sm:h-36"
-        />
-        {/* Bottom seamless melt: Biography (#0D223C) -> Contents (#FAF8F5) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-28 bg-gradient-to-t from-[#FAF8F5] via-[#FAF8F5]/55 to-transparent sm:h-36"
+          className="pointer-events-none absolute -left-20 top-10 h-72 w-72 rounded-full bg-[#C59B27]/12 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -left-20 top-24 h-72 w-72 rounded-full bg-[#C59B27]/12 blur-3xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -right-20 bottom-24 h-72 w-72 rounded-full bg-[#38BDF8]/10 blur-3xl"
+          className="pointer-events-none absolute -right-20 bottom-10 h-72 w-72 rounded-full bg-[#38BDF8]/10 blur-3xl"
         />
 
         <div className="relative z-20 mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -372,6 +371,14 @@ export const HomePage: React.FC<HomePageProps> = ({
           </Reveal>
         </div>
       </section>
+
+      {/* Sculpted Concave Wave Transition: Biography -> Table of Contents */}
+      <SectionDivider
+        variant="wave-down"
+        topColor="#0D223C"
+        bottomColor="#FAF8F5"
+        showMedallion
+      />
 
       {/* ================================================================= */}
       {/* 2. FULL INTERACTIVE TABLE OF CONTENTS (МАЗМҰНЫ)                   */}
@@ -624,12 +631,20 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
+      {/* Soft S-Wave Transition: Contents -> Photo Chronicle */}
+      <SectionDivider
+        variant="soft-wave"
+        topColor="#FAF8F5"
+        bottomColor="#F3EFE8"
+        showMedallion={false}
+      />
+
       {/* ================================================================= */}
-      {/* 3. ФОТОШЕЖІРЕ PREVIEW GALLERY (SEAMLESS GRADIENT BLEND)           */}
+      {/* 3. ФОТОШЕЖІРЕ PREVIEW GALLERY                                     */}
       {/* ================================================================= */}
       <section
         id="archive"
-        className="scroll-mt-20 bg-gradient-to-b from-[#FAF8F5] via-[#F3EFE8]/85 to-[#F3EFE8] py-16 sm:py-24"
+        className="scroll-mt-20 bg-[#F3EFE8] py-12 sm:py-16"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -675,15 +690,19 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
+      {/* Sculpted Dome Arch Transition: Photo Chronicle -> Colophon Footer */}
+      <SectionDivider
+        variant="arch-up"
+        topColor="#F3EFE8"
+        bottomColor="#16263B"
+        showMedallion
+      />
+
       {/* ================================================================= */}
-      {/* 4. AUTHENTIC BOOK COLOPHON FOOTER (SEAMLESS TOP BLEND)            */}
+      {/* 4. AUTHENTIC BOOK COLOPHON FOOTER                                 */}
       {/* ================================================================= */}
-      <footer className="relative bg-[#16263B] pt-20 text-[#FAF8F5] sm:pt-24">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#F3EFE8] via-[#F3EFE8]/45 to-transparent sm:h-24"
-        />
-        <div className="relative mx-auto max-w-6xl px-4 pb-12 pt-4 sm:px-6 lg:px-8">
+      <footer className="relative bg-[#16263B] text-[#FAF8F5]">
+        <div className="relative mx-auto max-w-6xl px-4 pb-12 pt-6 sm:px-6 lg:px-8">
           <div className="grid gap-8 md:grid-cols-12">
             <div className="md:col-span-6">
               <p className="font-display text-2xl font-bold text-[#FAF8F5]">
