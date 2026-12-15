@@ -7,6 +7,7 @@ import {
   Image as ImageIcon,
   X,
 } from 'lucide-react';
+import { getLocalizedArchiveCaption } from '../data/bookTranslations';
 import { TRANSLATIONS } from '../i18n/translations';
 import type { BookImageItem, UiLanguage } from '../types/book';
 
@@ -62,6 +63,10 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
   if (!item) return null;
 
   const imgSrc = showOriginalPage ? item.pageRenderPath : item.path;
+  const localizedCaption =
+    item.category === 'archive'
+      ? getLocalizedArchiveCaption(item.id, item.caption, lang)
+      : item.caption;
 
   return (
     <div
@@ -73,7 +78,11 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
       <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 sm:px-6">
         <div className="flex items-center gap-3 text-xs sm:text-sm">
           <span className="rounded-full border border-[#C59B27]/50 bg-[#C59B27]/15 px-2.5 py-0.5 font-semibold text-[#D9B650]">
-            {lang === 'kk' ? `${item.pdfPage}-бет` : `Стр. ${item.pdfPage}`}
+            {lang === 'kk'
+              ? `${item.pdfPage}-бет`
+              : lang === 'ru'
+              ? `Стр. ${item.pdfPage}`
+              : `Page ${item.pdfPage}`}
           </span>
           <span className="text-white/60">
             {currentIndex + 1} / {images.length}
@@ -183,7 +192,7 @@ export const PhotoLightbox: React.FC<PhotoLightboxProps> = ({
       <div className="border-t border-white/10 bg-[#0E1928]/80 px-4 py-4 sm:px-8">
         <div className="mx-auto max-w-3xl text-center">
           <p className="font-serif text-sm leading-relaxed text-[#FAF8F5] sm:text-base">
-            {item.caption}
+            {localizedCaption}
           </p>
           <p className="mt-1 text-xs text-white/45">
             {item.width} × {item.height} px • {t.pdfPageBadge}: {item.pdfPage}

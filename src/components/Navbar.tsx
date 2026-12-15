@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { BookOpen, Camera, Globe, Home, Menu, Users, X } from 'lucide-react';
-import { bookMetadata } from '../data/bookData';
+import { LOCALIZED_META } from '../data/bookTranslations';
 import { TRANSLATIONS } from '../i18n/translations';
 import type { UiLanguage } from '../types/book';
 
@@ -24,6 +24,7 @@ export const Navbar: React.FC<NavbarProps> = ({
   hasProgress,
 }) => {
   const t = TRANSLATIONS[lang];
+  const meta = LOCALIZED_META[lang];
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const handleNavClick = (tab: Exclude<TopPageTab, 'reader'>) => {
@@ -51,10 +52,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
           <div className="min-w-0 leading-tight">
             <span className="block truncate font-display text-base font-bold tracking-tight text-[#16263B] sm:text-xl">
-              {bookMetadata.title}
+              {meta.title}
             </span>
             <span className="hidden text-[11px] font-medium tracking-wider text-[#16263B]/60 uppercase sm:block">
-              {bookMetadata.author}
+              {meta.author}
             </span>
           </div>
         </button>
@@ -106,31 +107,29 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div
             className="inline-flex items-center rounded-full border border-[#16263B]/15 bg-white/85 p-0.5 shadow-sm"
             role="group"
-            aria-label="Interface language"
+            aria-label="Language"
           >
             <Globe className="ml-2 mr-1 hidden h-3.5 w-3.5 text-[#C59B27] sm:block" />
-            <button
-              type="button"
-              onClick={() => onChangeLang('kk')}
-              className={`rounded-full px-2 py-1 text-[11px] font-semibold transition-all sm:px-2.5 sm:text-xs ${
-                lang === 'kk'
-                  ? 'bg-[#16263B] text-[#FAF8F5] shadow-sm'
-                  : 'text-[#16263B]/65 hover:text-[#16263B]'
-              }`}
-            >
-              ҚАЗ
-            </button>
-            <button
-              type="button"
-              onClick={() => onChangeLang('ru')}
-              className={`rounded-full px-2 py-1 text-[11px] font-semibold transition-all sm:px-2.5 sm:text-xs ${
-                lang === 'ru'
-                  ? 'bg-[#16263B] text-[#FAF8F5] shadow-sm'
-                  : 'text-[#16263B]/65 hover:text-[#16263B]'
-              }`}
-            >
-              РУС
-            </button>
+            {(
+              [
+                ['kk', 'ҚАЗ'],
+                ['ru', 'РУС'],
+                ['en', 'ENG'],
+              ] as Array<[UiLanguage, string]>
+            ).map(([code, label]) => (
+              <button
+                key={code}
+                type="button"
+                onClick={() => onChangeLang(code)}
+                className={`rounded-full px-2 py-1 text-[11px] font-semibold transition-all sm:px-2.5 sm:text-xs ${
+                  lang === code
+                    ? 'bg-[#16263B] text-[#FAF8F5] shadow-sm'
+                    : 'text-[#16263B]/65 hover:text-[#16263B]'
+                }`}
+              >
+                {label}
+              </button>
+            ))}
           </div>
 
           <button

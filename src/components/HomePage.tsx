@@ -25,6 +25,13 @@ import {
   photoArchiveChapter,
   prefaceChapter,
 } from '../data/bookData';
+import {
+  getLocalizedChapterTitle,
+  getLocalizedMemoirInfo,
+  LOCALIZED_ANNOTATION,
+  LOCALIZED_BIOGRAPHY,
+  LOCALIZED_META,
+} from '../data/bookTranslations';
 import { TRANSLATIONS } from '../i18n/translations';
 import type { ReadingProgress, UiLanguage } from '../types/book';
 import { ChaptersCarousel } from './ChaptersCarousel';
@@ -66,6 +73,16 @@ export const HomePage: React.FC<HomePageProps> = ({
   onOpenPageInPdf,
 }) => {
   const t = TRANSLATIONS[lang];
+  const meta = LOCALIZED_META[lang];
+  const annotationParagraphs =
+    lang === 'kk' ? originalAnnotationParagraphs : LOCALIZED_ANNOTATION[lang];
+  const bioData =
+    lang === 'kk'
+      ? backCoverBiography
+      : {
+          ...backCoverBiography,
+          ...LOCALIZED_BIOGRAPHY[lang],
+        };
   const [lightboxState, setLightboxState] = useState<{
     index: number;
     showOriginalPage: boolean;
@@ -98,16 +115,6 @@ export const HomePage: React.FC<HomePageProps> = ({
         onOpenReader={handleSmartReadClick}
       />
 
-      {/* Subtle notice when UI is switched to Russian */}
-      {lang === 'ru' && (
-        <div className="border-b border-[#C59B27]/25 bg-[#F3EFE8] px-4 py-2 text-center text-xs text-[#16263B]/80">
-          <span className="inline-flex items-center gap-1.5">
-            <Info className="h-3.5 w-3.5 text-[#C59B27]" />
-            {t.originalTextNote}
-          </span>
-        </div>
-      )}
-
       {/* ================================================================= */}
       {/* 1. HERO SECTION WITH 3D INTERACTIVE OFFICIAL COVER                */}
       {/* ================================================================= */}
@@ -136,7 +143,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="lg:col-span-7">
               {/* Edition pill */}
               <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-[#C59B27]/40 bg-[#C59B27]/10 px-3.5 py-1 text-xs font-semibold tracking-wide text-[#9E7A19]">
-                <span>{bookMetadata.subtitle}</span>
+                <span>{meta.subtitle}</span>
                 <span className="text-[#C59B27]">•</span>
                 <span>
                   {bookMetadata.year} {t.yearUnit}
@@ -149,7 +156,7 @@ export const HomePage: React.FC<HomePageProps> = ({
 
               {/* Exact Book Title */}
               <h1 className="mt-4 font-display text-2xl font-bold leading-[1.15] tracking-tight text-[#16263B] sm:mt-5 sm:text-5xl lg:text-[3.4rem]">
-                {bookMetadata.title}
+                {meta.title}
               </h1>
 
               {/* Author & Publisher */}
@@ -157,13 +164,13 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <div>
                   <span className="text-[#16263B]/55">{t.authorLabel}: </span>
                   <span className="font-semibold text-[#16263B]">
-                    {bookMetadata.author}
+                    {meta.author}
                   </span>
                 </div>
                 <div>
                   <span className="text-[#16263B]/55">{t.publisherLabel}: </span>
                   <span className="font-medium text-[#16263B]">
-                    {bookMetadata.city}: {bookMetadata.publisher}, {bookMetadata.year}
+                    {meta.city}: {meta.publisher}, {bookMetadata.year}
                   </span>
                 </div>
               </div>
@@ -174,7 +181,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   {t.annotationHeading}
                 </p>
                 <div className="space-y-2.5 font-serif text-[13px] leading-relaxed text-[#16263B]/85 sm:space-y-3 sm:text-base">
-                  {originalAnnotationParagraphs.map((para, index) => (
+                  {annotationParagraphs.map((para, index) => (
                     <p key={index}>{para}</p>
                   ))}
                 </div>
@@ -302,10 +309,12 @@ export const HomePage: React.FC<HomePageProps> = ({
               <span className="inline-block rounded-full border border-[#C59B27]/45 bg-[#0D223C] px-4 py-1 text-[11px] font-semibold uppercase tracking-[0.2em] text-[#D9B650]">
                 {lang === 'kk'
                   ? 'Кітап кейіпкері • Артқы мұқабадан'
-                  : 'Герой книги • С обратной стороны обложки'}
+                  : lang === 'ru'
+                  ? 'Герой книги • С обратной стороны обложки'
+                  : 'Subject of the Book • Back Cover Biography'}
               </span>
               <h2 className="mt-3 font-display text-2xl font-bold text-[#FAF8F5] sm:text-4xl">
-                {backCoverBiography.fullName}
+                {bioData.fullName}
               </h2>
               <KazakhOrnament compact className="mt-3 sm:mt-4" />
             </div>
@@ -315,15 +324,15 @@ export const HomePage: React.FC<HomePageProps> = ({
               <div className="flex flex-col items-center lg:col-span-4">
                 <div className="w-full max-w-[175px] overflow-hidden rounded-2xl border-2 border-[#C59B27]/55 bg-[#0A1A2F] p-1.5 shadow-xl sm:max-w-[230px]">
                   <img
-                    src={backCoverBiography.portraitPath}
-                    alt={backCoverBiography.fullName}
+                    src={bioData.portraitPath}
+                    alt={bioData.fullName}
                     loading="lazy"
                     className="block h-auto w-full rounded-xl object-cover"
                   />
                 </div>
 
                 <div className="mt-5 grid w-full grid-cols-1 gap-2 sm:mt-6 sm:grid-cols-2 sm:gap-2.5 lg:grid-cols-1">
-                  {backCoverBiography.highlights.map((hl, i) => (
+                  {bioData.highlights.map((hl, i) => (
                     <div
                       key={i}
                       className="flex items-start gap-2.5 rounded-xl border border-white/10 bg-[#0D223C]/75 px-3 py-2 sm:px-3.5 sm:py-2.5"
@@ -345,7 +354,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               {/* Exact Official Back Cover Biography Paragraphs */}
               <div className="lg:col-span-8">
                 <div className="space-y-3 font-serif text-[13px] leading-relaxed text-[#FAF8F5]/88 sm:space-y-4 sm:text-[15.5px]">
-                  {backCoverBiography.paragraphs.map((para, i, arr) => (
+                  {bioData.paragraphs.map((para, i, arr) => (
                     <p
                       key={i}
                       className={
@@ -412,7 +421,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </span>
                 </div>
                 <h4 className="mt-2.5 font-display text-2xl font-bold text-[#16263B] transition-colors group-hover:text-[#9E7A19]">
-                  {prefaceChapter.title}
+                  {getLocalizedChapterTitle(prefaceChapter.id, prefaceChapter.title, lang)}
                 </h4>
                 {prefaceOpeningText && (
                   <p className="mt-2 line-clamp-2 font-serif text-sm leading-relaxed text-[#16263B]/70">
@@ -465,7 +474,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   </span>
                 </div>
                 <h4 className="mt-2.5 font-display text-2xl font-bold text-[#FAF8F5] sm:text-3xl">
-                  {photoArchiveChapter.title}
+                  {getLocalizedChapterTitle(photoArchiveChapter.id, photoArchiveChapter.title, lang)}
                 </h4>
                 <p className="mt-1.5 text-sm text-white/70">
                   {t.archivePreviewSubheading}
@@ -498,7 +507,7 @@ export const HomePage: React.FC<HomePageProps> = ({
               <h3 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.15em] text-[#16263B]/55">
                 <Users className="h-3.5 w-3.5 text-[#C59B27]" />
                 <span>
-                  {memoirsChapter.title} — {t.tocMemoirsGroup} ({allMemoirs.length})
+                  {getLocalizedChapterTitle(memoirsChapter.id, memoirsChapter.title, lang)} — {t.tocMemoirsGroup} ({allMemoirs.length})
                 </span>
               </h3>
               <span className="text-xs font-medium text-[#16263B]/60">
@@ -509,6 +518,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {allMemoirs.map((memoir, idx) => {
                 const isCurrentMemoir = progress?.memoirId === memoir.id;
+                const mInfo = getLocalizedMemoirInfo(memoir, lang);
                 return (
                   <button
                     key={memoir.id}
@@ -526,7 +536,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                     <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-lg border border-[#16263B]/15 bg-[#F3EFE8]">
                       <img
                         src={memoir.portraitPath}
-                        alt={memoir.authorName}
+                        alt={mInfo.authorName}
                         loading="lazy"
                         className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                       />
@@ -543,18 +553,18 @@ export const HomePage: React.FC<HomePageProps> = ({
                       </div>
 
                       <h4 className="mt-1 font-display text-lg font-bold leading-tight text-[#16263B] transition-colors group-hover:text-[#9E7A19]">
-                        {memoir.authorName}
+                        {mInfo.authorName}
                       </h4>
 
-                      {memoir.authorRole && (
+                      {mInfo.authorRole && (
                         <p className="mt-1 line-clamp-2 text-xs leading-snug text-[#16263B]/65">
-                          {memoir.authorRole}
+                          {mInfo.authorRole}
                         </p>
                       )}
 
-                      {memoir.essayTitle && (
+                      {mInfo.essayTitle && (
                         <p className="mt-2 line-clamp-1 font-serif text-xs font-semibold italic text-[#16263B]/85">
-                          «{memoir.essayTitle}»
+                          «{mInfo.essayTitle}»
                         </p>
                       )}
                     </div>
@@ -579,7 +589,7 @@ export const HomePage: React.FC<HomePageProps> = ({
                   {epilogueChapter.endPage} {t.pagesUnit}
                 </p>
                 <h4 className="mt-1.5 font-display text-2xl font-bold text-[#16263B] group-hover:text-[#9E7A19]">
-                  {epilogueChapter.title}
+                  {getLocalizedChapterTitle(epilogueChapter.id, epilogueChapter.title, lang)}
                 </h4>
                 <p className="mt-1 text-xs text-[#16263B]/60">
                   {epilogueChapter.paragraphsCount} {t.paragraphsCountWord}
@@ -601,10 +611,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                   {backMatterChapter.endPage} {t.pagesUnit}
                 </p>
                 <h4 className="mt-1.5 font-display text-xl font-bold text-[#16263B] group-hover:text-[#9E7A19]">
-                  {backMatterChapter.title}
+                  {getLocalizedChapterTitle(backMatterChapter.id, backMatterChapter.title, lang)}
                 </h4>
                 <p className="mt-1 text-xs text-[#16263B]/60">
-                  {bookMetadata.publisher} • {bookMetadata.city}
+                  {meta.publisher} • {meta.city}
                 </p>
               </div>
               <ChevronRight className="h-5 w-5 shrink-0 text-[#16263B]/45 transition-transform group-hover:translate-x-1 group-hover:text-[#C59B27]" />
@@ -672,13 +682,13 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="grid gap-8 md:grid-cols-12">
             <div className="md:col-span-6">
               <p className="font-display text-2xl font-bold text-[#FAF8F5]">
-                {bookMetadata.title}
+                {meta.title}
               </p>
               <p className="mt-1 text-sm text-[#D9B650]">
-                {bookMetadata.author}
+                {meta.author}
               </p>
               <p className="mt-4 text-xs leading-relaxed text-white/65">
-                {bookMetadata.publisher} • {bookMetadata.address}
+                {meta.publisher} • {meta.address}
               </p>
             </div>
 
@@ -690,31 +700,31 @@ export const HomePage: React.FC<HomePageProps> = ({
                 <div className="flex justify-between gap-2 border-b border-white/10 pb-1">
                   <dt className="text-white/55">{t.editorRole}:</dt>
                   <dd className="font-medium text-white/90">
-                    {bookMetadata.editorialBoard.editor}
+                    {meta.editorialBoard.editor}
                   </dd>
                 </div>
                 <div className="flex justify-between gap-2 border-b border-white/10 pb-1">
                   <dt className="text-white/55">{t.technicalEditorRole}:</dt>
                   <dd className="font-medium text-white/90">
-                    {bookMetadata.editorialBoard.technicalEditor}
+                    {meta.editorialBoard.technicalEditor}
                   </dd>
                 </div>
                 <div className="flex justify-between gap-2 border-b border-white/10 pb-1">
                   <dt className="text-white/55">{t.artEditorRole}:</dt>
                   <dd className="font-medium text-white/90">
-                    {bookMetadata.editorialBoard.artEditor}
+                    {meta.editorialBoard.artEditor}
                   </dd>
                 </div>
                 <div className="flex justify-between gap-2 border-b border-white/10 pb-1">
                   <dt className="text-white/55">{t.proofreaderRole}:</dt>
                   <dd className="font-medium text-white/90">
-                    {bookMetadata.editorialBoard.proofreader}
+                    {meta.editorialBoard.proofreader}
                   </dd>
                 </div>
                 <div className="flex justify-between gap-2 border-b border-white/10 pb-1 sm:col-span-2">
                   <dt className="text-white/55">{t.typesetterRole}:</dt>
                   <dd className="font-medium text-white/90">
-                    {bookMetadata.editorialBoard.typesetter}
+                    {meta.editorialBoard.typesetter}
                   </dd>
                 </div>
               </dl>

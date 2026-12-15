@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { getLocalizedChapterTitle } from '../data/bookTranslations';
 import { TRANSLATIONS } from '../i18n/translations';
 import type { BookChapter, UiLanguage } from '../types/book';
 
@@ -197,7 +198,7 @@ export const ChaptersCarousel: React.FC<ChaptersCarouselProps> = ({
                 </div>
 
                 <h4 className="mt-2.5 font-display text-xl font-bold leading-snug text-[#16263B] transition-colors group-hover:text-[#9E7A19]">
-                  {chapter.title}
+                  {getLocalizedChapterTitle(chapter.id, chapter.title, lang)}
                 </h4>
 
                 {firstPara && (

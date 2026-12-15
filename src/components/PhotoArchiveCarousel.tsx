@@ -7,6 +7,7 @@ import {
   FileText,
   ZoomIn,
 } from 'lucide-react';
+import { getLocalizedArchiveCaption } from '../data/bookTranslations';
 import { TRANSLATIONS } from '../i18n/translations';
 import type { BookImageItem, UiLanguage } from '../types/book';
 
@@ -192,6 +193,7 @@ export const PhotoArchiveCarousel: React.FC<PhotoArchiveCarouselProps> = ({
         {displayItems.map((photo, idx) => {
           const originalIdx = idx % images.length;
           const yearTag = extractYearTag(photo.caption);
+          const caption = getLocalizedArchiveCaption(photo.id, photo.caption, lang);
 
           return (
             <article
@@ -212,7 +214,7 @@ export const PhotoArchiveCarousel: React.FC<PhotoArchiveCarouselProps> = ({
               >
                 <img
                   src={photo.path}
-                  alt={photo.caption}
+                  alt={caption}
                   loading="lazy"
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
@@ -231,15 +233,17 @@ export const PhotoArchiveCarousel: React.FC<PhotoArchiveCarouselProps> = ({
                   <span className="shrink-0 rounded-full bg-white/95 px-2.5 py-0.5 text-[11px] font-bold text-[#16263B] shadow-sm">
                     {lang === 'kk'
                       ? `${photo.pdfPage}-бет`
-                      : `Стр. ${photo.pdfPage}`}
+                      : lang === 'ru'
+                      ? `Стр. ${photo.pdfPage}`
+                      : `p. ${photo.pdfPage}`}
                   </span>
                 </div>
               </div>
 
-              {/* Lower White Card Body: Original Caption + Pill Action Rows */}
+              {/* Lower White Card Body: Caption + Pill Action Rows */}
               <div className="flex flex-1 flex-col justify-between p-4">
                 <p className="line-clamp-3 font-serif text-[13.5px] leading-relaxed text-[#16263B]/90">
-                  {photo.caption}
+                  {caption}
                 </p>
 
                 <div className="mt-4 space-y-2">
@@ -253,7 +257,9 @@ export const PhotoArchiveCarousel: React.FC<PhotoArchiveCarouselProps> = ({
                       <span>
                         {lang === 'kk'
                           ? 'Толық өлшемде ашу'
-                          : 'Открыть крупно'}
+                          : lang === 'ru'
+                          ? 'Открыть крупно'
+                          : 'View Full Size'}
                       </span>
                     </span>
                     <ChevronRight className="h-3.5 w-3.5 text-[#16263B]/40" />

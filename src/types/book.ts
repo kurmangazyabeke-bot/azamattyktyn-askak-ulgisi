@@ -1,4 +1,4 @@
-export type UiLanguage = 'kk' | 'ru';
+export type UiLanguage = 'kk' | 'ru' | 'en';
 
 export type ReaderTheme = 'light' | 'sepia' | 'dark';
 

@@ -6,6 +6,7 @@ import {
   ChevronRight,
   FileImage,
   FileText,
+  Loader2,
 } from 'lucide-react';
 import {
   allPages,
@@ -16,8 +17,15 @@ import {
   getSectionByPage,
   memoirsChapter,
 } from '../data/bookData';
+import {
+  getLocalizedArchiveCaption,
+  getLocalizedChapterTitle,
+  getLocalizedMemoirInfo,
+  LOCALIZED_META,
+} from '../data/bookTranslations';
 import { TRANSLATIONS } from '../i18n/translations';
 import { assetUrl } from '../utils/assetUrl';
+import { translatePageParagraphs } from '../utils/pageTranslator';
 import type {
   BookImageItem,
   BookPage,
@@ -69,6 +77,8 @@ export const BookPaperSheet: React.FC<BookPaperSheetProps> = ({
   const [isMobile, setIsMobile] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.innerWidth < 640 : false
   );
+  const [translatedMap, setTranslatedMap] = useState<Record<string, string[]>>({});
+  const [isTranslating, setIsTranslating] = useState<boolean>(false);
   const flipTimerRef = useRef<number | null>(null);
   const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
@@ -77,6 +87,41 @@ export const BookPaperSheet: React.FC<BookPaperSheetProps> = ({
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, []);
+
+  // Translate active page on demand when lang is 'ru' or 'en', and prefetch next page
+  useEffect(() => {
+    if (lang === 'kk') {
+      setIsTranslating(false);
+      return;
+    }
+
+    let cancelled = false;
+    const ensurePageTranslated = async (pNum: number, showLoader: boolean) => {
+      const pObj = allPages[pNum - 1];
+      if (!pObj || pObj.paragraphs.length === 0) return;
+      const cacheKey = `${lang}_${pNum}`;
+      if (translatedMap[cacheKey]) return;
+
+      if (showLoader) setIsTranslating(true);
+      const texts = pObj.paragraphs.map((s) => s.text);
+      const translated = await translatePageParagraphs(pNum, texts, lang);
+      if (!cancelled) {
+        setTranslatedMap((prev) => ({ ...prev, [cacheKey]: translated }));
+        if (showLoader) setIsTranslating(false);
+      }
+    };
+
+    ensurePageTranslated(pageNumber, true).then(() => {
+      // Prefetch next page quietly so page turning feels instant
+      if (!cancelled && pageNumber < totalPages) {
+        ensurePageTranslated(pageNumber + 1, false);
+      }
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [pageNumber, lang, totalPages]);
 
   useEffect(() => {
     setPageInput(String(pageNumber));
@@ -185,13 +230,18 @@ export const BookPaperSheet: React.FC<BookPaperSheetProps> = ({
     if (!pageObj) return null;
 
     const sec = getSectionByPage(pNum);
+    const secTitle = getLocalizedChapterTitle(sec.id, sec.title, lang);
     const memoir = getMemoirByPage(pNum);
+    const memoirInfo = memoir ? getLocalizedMemoirInfo(memoir, lang) : null;
+    const meta = LOCALIZED_META[lang];
     const mainIdx = getMainChapterIndex(sec.id);
     const isChapterOpening = pNum === sec.startPage && sec.type === 'chapter';
     const isArchivePage = pNum >= 98 && pNum <= 113;
     const authorPortraitImg = pageObj.images.find(
       (im) => im.category === 'author'
     );
+    const translatedParagraphs =
+      lang === 'kk' ? null : translatedMap[`${lang}_${pNum}`] ?? null;
 
     const handleRightZoneClick = (e: React.MouseEvent) => {
       if (!interactive) return;
@@ -250,17 +300,25 @@ export const BookPaperSheet: React.FC<BookPaperSheetProps> = ({
         {/* TOP RUNNING BOOK HEADER */}
         <div className="relative z-20 mb-5 flex items-center justify-between gap-2 border-b border-[#C59B27]/30 pb-2.5 text-[11px] font-medium">
           <span className={`truncate font-serif italic ${mutedClass}`}>
-            {pageObj.runningHeader ?? bookMetadata.title}
+            {meta.title}
           </span>
           <div className="flex shrink-0 items-center gap-2">
+            {interactive && isTranslating && lang !== 'kk' && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#C59B27]/15 px-2 py-0.5 text-[10px] font-semibold text-[#C59B27]">
+                <Loader2 className="h-3 w-3 animate-spin" />
+                <span>{t.translatingPage}</span>
+              </span>
+            )}
             <span className={`hidden sm:inline ${mutedClass}`}>
               {mainIdx !== null
                 ? lang === 'kk'
                   ? `${mainIdx}-тарау`
-                  : `Глава ${mainIdx}`
-                : memoir
-                ? memoir.authorName
-                : sec.title}
+                  : lang === 'ru'
+                  ? `Глава ${mainIdx}`
+                  : `Chapter ${mainIdx}`
+                : memoirInfo
+                ? memoirInfo.authorName
+                : secTitle}
             </span>
             {settings.showPageMarkers && (
               <button
@@ -321,7 +379,7 @@ export const BookPaperSheet: React.FC<BookPaperSheetProps> = ({
                     />
                     <figcaption className="mt-3 flex items-center justify-between gap-3 px-2 pb-1">
                       <p className="font-serif text-sm leading-relaxed sm:text-base">
-                        {img.caption}
+                        {getLocalizedArchiveCaption(img.id, img.caption, lang)}
                       </p>
                       <button
                         type="button"
@@ -350,24 +408,26 @@ export const BookPaperSheet: React.FC<BookPaperSheetProps> = ({
                     {mainIdx !== null
                       ? lang === 'kk'
                         ? `${mainIdx}-тарау`
-                        : `Глава ${mainIdx}`
+                        : lang === 'ru'
+                        ? `Глава ${mainIdx}`
+                        : `Chapter ${mainIdx}`
                       : sec.title === 'АЛҒЫ СӨЗ'
                       ? t.tocPrefaceGroup
                       : ''}
                   </p>
                   <h1 className="mt-1 font-display text-2xl font-bold leading-snug sm:text-3xl">
-                    {sec.title}
+                    {secTitle}
                   </h1>
                   <KazakhOrnament compact className="mt-2.5" />
                 </div>
               )}
 
               {/* Author Portrait + Identity Card on Memoir Opening Pages (114, 127, ...) */}
-              {authorPortraitImg && memoir && (
+              {authorPortraitImg && memoir && memoirInfo && (
                 <div className="mb-5 flex flex-col items-center gap-4 rounded-xl border border-[#C59B27]/35 bg-[#C59B27]/8 p-4 sm:flex-row sm:items-start">
                   <img
                     src={memoir.portraitPath}
-                    alt={memoir.authorName}
+                    alt={memoirInfo.authorName}
                     onClick={() => {
                       const aIdx = memoirsChapter.images.findIndex(
                         (im) => im.pdfPage === memoir.startPage
@@ -380,16 +440,16 @@ export const BookPaperSheet: React.FC<BookPaperSheetProps> = ({
                   />
                   <div className="text-center sm:text-left">
                     <h2 className="font-display text-2xl font-bold leading-tight">
-                      {memoir.authorName}
+                      {memoirInfo.authorName}
                     </h2>
-                    {memoir.authorRole && (
+                    {memoirInfo.authorRole && (
                       <p className={`mt-1 font-serif text-sm italic ${mutedClass}`}>
-                        {memoir.authorRole}
+                        {memoirInfo.authorRole}
                       </p>
                     )}
-                    {memoir.essayTitle && (
+                    {memoirInfo.essayTitle && (
                       <p className="mt-2 font-display text-xl font-bold text-[#C59B27]">
-                        {memoir.essayTitle}
+                        {memoirInfo.essayTitle}
                       </p>
                     )}
                   </div>
@@ -421,6 +481,11 @@ export const BookPaperSheet: React.FC<BookPaperSheetProps> = ({
                   const isBookmarked = bookmarkedParaSet.has(paraId);
                   const isHighlighted = highlightedParaId === paraId;
 
+                  const displayText =
+                    translatedParagraphs && translatedParagraphs[idx]
+                      ? translatedParagraphs[idx]
+                      : seg.text;
+
                   if (seg.type === 'heading') {
                     return (
                       <h3
@@ -434,7 +499,7 @@ export const BookPaperSheet: React.FC<BookPaperSheetProps> = ({
                         }}
                         className="font-display text-xl font-bold sm:text-2xl"
                       >
-                        {seg.text}
+                        {displayText}
                       </h3>
                     );
                   }
@@ -458,9 +523,9 @@ export const BookPaperSheet: React.FC<BookPaperSheetProps> = ({
                               pdfPage: pNum,
                               paragraphId: paraId,
                               excerpt:
-                                seg.text.length > 140
-                                  ? `${seg.text.slice(0, 140)}…`
-                                  : seg.text,
+                                displayText.length > 140
+                                  ? `${displayText.slice(0, 140)}…`
+                                  : displayText,
                             });
                           }}
                           title={t.bookmarkParagraphTooltip}
@@ -487,7 +552,7 @@ export const BookPaperSheet: React.FC<BookPaperSheetProps> = ({
                           seg.isContinuationFromPrevPage ? 'indent-0' : 'indent-8'
                         }`}
                       >
-                        {seg.text}
+                        {displayText}
                       </p>
                     </div>
                   );
@@ -503,7 +568,9 @@ export const BookPaperSheet: React.FC<BookPaperSheetProps> = ({
             {pNum > 1
               ? lang === 'kk'
                 ? '← Алдыңғы'
-                : '← Назад'
+                : lang === 'ru'
+                ? '← Назад'
+                : '← Prev'
               : ''}
           </span>
 
@@ -515,7 +582,9 @@ export const BookPaperSheet: React.FC<BookPaperSheetProps> = ({
             {pNum < totalPages
               ? lang === 'kk'
                 ? 'Келесі →'
-                : 'Далее →'
+                : lang === 'ru'
+                ? 'Далее →'
+                : 'Next →'
               : ''}
           </span>
         </div>

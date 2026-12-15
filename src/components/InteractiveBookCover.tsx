@@ -89,10 +89,14 @@ export const InteractiveBookCover: React.FC<InteractiveBookCoverProps> = ({
             {flipped
               ? lang === 'kk'
                 ? 'Алдыңғы мұқаба'
-                : 'Лицевая обложка'
+                : lang === 'ru'
+                ? 'Лицевая обложка'
+                : 'Front Cover'
               : lang === 'kk'
               ? 'Артқы мұқабаны көру'
-              : 'Обратная сторона'}
+              : lang === 'ru'
+              ? 'Обратная сторона'
+              : 'Back Cover'}
           </span>
         </button>
 
@@ -102,7 +106,13 @@ export const InteractiveBookCover: React.FC<InteractiveBookCoverProps> = ({
           className="inline-flex items-center gap-1.5 rounded-full border border-[#C59B27]/40 bg-[#C59B27]/10 px-3.5 py-1.5 text-xs font-semibold text-[#9E7A19] transition-colors hover:bg-[#C59B27] hover:text-[#16263B]"
         >
           <BookOpen className="h-3.5 w-3.5" />
-          <span>{lang === 'kk' ? 'Оқуды ашу' : 'Открыть книгу'}</span>
+          <span>
+            {lang === 'kk'
+              ? 'Оқуды ашу'
+              : lang === 'ru'
+              ? 'Открыть книгу'
+              : 'Open Book'}
+          </span>
         </button>
       </div>
     </div>

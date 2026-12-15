@@ -35,6 +35,11 @@ import {
   memoirsChapter,
   searchBookPassages,
 } from '../data/bookData';
+import {
+  getLocalizedChapterTitle,
+  getLocalizedMemoirInfo,
+  LOCALIZED_META,
+} from '../data/bookTranslations';
 import { useReaderTools } from '../hooks/useReaderTools';
 import type { SaveProgressPayload } from '../hooks/useReadingProgress';
 import { TRANSLATIONS } from '../i18n/translations';
@@ -955,10 +960,14 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
 
             <div className="hidden text-left xl:block">
               <p className="max-w-[190px] truncate font-display text-sm font-bold leading-tight">
-                {activeHeaderSection.title}
+                {getLocalizedChapterTitle(
+                  activeHeaderSection.id,
+                  activeHeaderSection.title,
+                  lang
+                )}
               </p>
               <p className={`text-[11px] font-medium ${styles.muted}`}>
-                [{currentVisiblePage}-бет] • {progressPct}%
+                [{currentVisiblePage}-{t.pageWord}] • {progressPct}%
               </p>
             </div>
           </div>
@@ -1306,7 +1315,7 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
               <div className="flex items-center gap-2">
                 <BookOpen className="h-4 w-4 text-[#C59B27]" />
                 <span className="font-display text-lg font-bold">
-                  {bookMetadata.title}
+                  {LOCALIZED_META[lang].title}
                 </span>
               </div>
               <button
@@ -1388,7 +1397,7 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
                         >
                           <span className="truncate">
                             {mIdx !== null ? `${mIdx}. ` : ''}
-                            {ch.title}
+                            {getLocalizedChapterTitle(ch.id, ch.title, lang)}
                           </span>
                           <span
                             className={`shrink-0 text-xs ${
@@ -1421,7 +1430,9 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
                                 }}
                                 className="flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-xs text-[#16263B]/80 transition-colors hover:bg-[#C59B27]/15 hover:text-[#16263B]"
                               >
-                                <span className="truncate">{m.authorName}</span>
+                                <span className="truncate">
+                                  {getLocalizedMemoirInfo(m, lang).authorName}
+                                </span>
                                 <span className="shrink-0 text-[11px] text-[#16263B]/50">
                                   {m.startPage}
                                 </span>

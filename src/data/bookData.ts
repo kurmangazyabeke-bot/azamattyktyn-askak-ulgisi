@@ -1,6 +1,10 @@
 import extractedBookRaw from './extractedBook.json';
 import imagesManifestRaw from './imagesManifest.json';
 import { assetUrl } from '../utils/assetUrl';
+import {
+  getLocalizedChapterTitle,
+  getLocalizedMemoirInfo,
+} from './bookTranslations';
 import type {
   BookChapter,
   BookImageItem,
@@ -152,48 +156,53 @@ export function formatProgressSummary(
   const pct = progress.percent;
   const page = progress.pdfPage;
 
+  const secTitle = getLocalizedChapterTitle(sec.id, sec.title, lang);
+
   let locationPart: string;
   if (mainIdx !== null) {
     locationPart =
-      lang === 'kk' ? `${mainIdx}-тарау, ${page}-бет` : `Глава ${mainIdx}, стр. ${page}`;
-  } else if (sec.id === 'chapter-01-algy-soz') {
-    locationPart =
-      lang === 'kk' ? `Алғы сөз, ${page}-бет` : `Алғы сөз, стр. ${page}`;
-  } else if (sec.id === 'photo-archive') {
-    locationPart =
-      lang === 'kk' ? `Фотошежіре, ${page}-бет` : `Фотошежіре, стр. ${page}`;
+      lang === 'kk'
+        ? `${mainIdx}-тарау, ${page}-бет`
+        : lang === 'ru'
+        ? `Глава ${mainIdx}, стр. ${page}`
+        : `Chapter ${mainIdx}, p. ${page}`;
   } else if (sec.id === 'chapter-08-estelikter') {
     const memoir =
       (progress.memoirId
         ? allMemoirs.find((m) => m.id === progress.memoirId)
         : null) ?? getMemoirByPage(page);
     if (memoir) {
+      const mInfo = getLocalizedMemoirInfo(memoir, lang);
       locationPart =
         lang === 'kk'
-          ? `Естеліктер (${memoir.authorName}), ${page}-бет`
-          : `Естеліктер (${memoir.authorName}), стр. ${page}`;
+          ? `${secTitle} (${mInfo.authorName}), ${page}-бет`
+          : lang === 'ru'
+          ? `${secTitle} (${mInfo.authorName}), стр. ${page}`
+          : `${secTitle} (${mInfo.authorName}), p. ${page}`;
     } else {
       locationPart =
-        lang === 'kk' ? `Естеліктер, ${page}-бет` : `Естеліктер, стр. ${page}`;
+        lang === 'kk'
+          ? `${secTitle}, ${page}-бет`
+          : lang === 'ru'
+          ? `${secTitle}, стр. ${page}`
+          : `${secTitle}, p. ${page}`;
     }
-  } else if (sec.id === 'chapter-09-epilog') {
-    locationPart =
-      lang === 'kk' ? `Эпилог, ${page}-бет` : `Эпилог, стр. ${page}`;
   } else {
     locationPart =
-      lang === 'kk' ? `${sec.title}, ${page}-бет` : `${sec.title}, стр. ${page}`;
+      lang === 'kk'
+        ? `${secTitle}, ${page}-бет`
+        : lang === 'ru'
+        ? `${secTitle}, стр. ${page}`
+        : `${secTitle}, p. ${page}`;
   }
 
   return lang === 'kk'
     ? `Оқылды: ${pct}% • ${locationPart}`
-    : `Прочитано: ${pct}% • ${locationPart}`;
+    : lang === 'ru'
+    ? `Прочитано: ${pct}% • ${locationPart}`
+    : `Read: ${pct}% • ${locationPart}`;
 }
 
-/**
- * Formats the auto-restore resume banner message shown when returning to saved progress:
- * KK: "Сіз 4-тарау, 65-бетте тоқтаған жерден жалғастырдыңыз"
- * RU: "Вы продолжили с места остановки: Глава 4, стр. 65"
- */
 export function formatResumeBannerMessage(
   progress: ReadingProgress,
   lang: UiLanguage
@@ -201,16 +210,11 @@ export function formatResumeBannerMessage(
   const sec = getSectionById(progress.sectionId);
   const mainIdx = getMainChapterIndex(sec.id);
   const page = progress.pdfPage;
+  const secTitle = getLocalizedChapterTitle(sec.id, sec.title, lang);
 
   if (lang === 'kk') {
     if (mainIdx !== null) {
       return `Сіз ${mainIdx}-тарау, ${page}-бетте тоқтаған жерден жалғастырдыңыз`;
-    }
-    if (sec.id === 'chapter-01-algy-soz') {
-      return `Сіз Алғы сөз, ${page}-бетте тоқтаған жерден жалғастырдыңыз`;
-    }
-    if (sec.id === 'photo-archive') {
-      return `Сіз Фотошежіре, ${page}-бетте тоқтаған жерден жалғастырдыңыз`;
     }
     if (sec.id === 'chapter-08-estelikter') {
       const memoir =
@@ -220,23 +224,29 @@ export function formatResumeBannerMessage(
       if (memoir) {
         return `Сіз Естеліктер (${memoir.authorName}), ${page}-бетте тоқтаған жерден жалғастырдыңыз`;
       }
-      return `Сіз Естеліктер, ${page}-бетте тоқтаған жерден жалғастырдыңыз`;
     }
-    if (sec.id === 'chapter-09-epilog') {
-      return `Сіз Эпилог, ${page}-бетте тоқтаған жерден жалғастырдыңыз`;
-    }
-    return `Сіз ${sec.title}, ${page}-бетте тоқтаған жерден жалғастырдыңыз`;
+    return `Сіз ${secTitle}, ${page}-бетте тоқтаған жерден жалғастырдыңыз`;
   }
 
-  // Russian UI
+  if (lang === 'en') {
+    if (mainIdx !== null) {
+      return `Resumed where you left off: Chapter ${mainIdx}, p. ${page}`;
+    }
+    if (sec.id === 'chapter-08-estelikter') {
+      const memoir =
+        (progress.memoirId
+          ? allMemoirs.find((m) => m.id === progress.memoirId)
+          : null) ?? getMemoirByPage(page);
+      if (memoir) {
+        const mInfo = getLocalizedMemoirInfo(memoir, 'en');
+        return `Resumed where you left off: Memoirs (${mInfo.authorName}), p. ${page}`;
+      }
+    }
+    return `Resumed where you left off: ${secTitle}, p. ${page}`;
+  }
+
   if (mainIdx !== null) {
     return `Вы продолжили с места остановки: Глава ${mainIdx}, стр. ${page}`;
-  }
-  if (sec.id === 'chapter-01-algy-soz') {
-    return `Вы продолжили с места остановки: Алғы сөз, стр. ${page}`;
-  }
-  if (sec.id === 'photo-archive') {
-    return `Вы продолжили с места остановки: Фотошежіре, стр. ${page}`;
   }
   if (sec.id === 'chapter-08-estelikter') {
     const memoir =
@@ -244,14 +254,11 @@ export function formatResumeBannerMessage(
         ? allMemoirs.find((m) => m.id === progress.memoirId)
         : null) ?? getMemoirByPage(page);
     if (memoir) {
-      return `Вы продолжили с места остановки: Естеліктер (${memoir.authorName}), стр. ${page}`;
+      const mInfo = getLocalizedMemoirInfo(memoir, 'ru');
+      return `Вы продолжили с места остановки: Воспоминания (${mInfo.authorName}), стр. ${page}`;
     }
-    return `Вы продолжили с места остановки: Естеліктер, стр. ${page}`;
   }
-  if (sec.id === 'chapter-09-epilog') {
-    return `Вы продолжили с места остановки: Эпилог, стр. ${page}`;
-  }
-  return `Вы продолжили с места остановки: ${sec.title}, стр. ${page}`;
+  return `Вы продолжили с места остановки: ${secTitle}, стр. ${page}`;
 }
 
 export interface SearchPassageMatch {

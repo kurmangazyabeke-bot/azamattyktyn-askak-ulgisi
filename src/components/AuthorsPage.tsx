@@ -6,6 +6,10 @@ import {
   epilogueChapter,
   memoirsChapter,
 } from '../data/bookData';
+import {
+  getLocalizedChapterTitle,
+  getLocalizedMemoirInfo,
+} from '../data/bookTranslations';
 import { TRANSLATIONS } from '../i18n/translations';
 import type { UiLanguage } from '../types/book';
 import { Navbar, type TopPageTab } from './Navbar';
@@ -68,6 +72,7 @@ export const AuthorsPage: React.FC<AuthorsPageProps> = ({
           {allMemoirs.map((memoir, idx) => {
             const firstExcerpt =
               memoir.paragraphs.find((b) => b.type === 'paragraph')?.text ?? '';
+            const mInfo = getLocalizedMemoirInfo(memoir, lang);
 
             return (
               <article
@@ -89,7 +94,7 @@ export const AuthorsPage: React.FC<AuthorsPageProps> = ({
                   <div className="relative h-28 w-22 shrink-0 overflow-hidden rounded-xl border border-[#C59B27]/35 bg-[#F3EFE8] shadow-sm">
                     <img
                       src={memoir.portraitPath}
-                      alt={memoir.authorName}
+                      alt={mInfo.authorName}
                       loading="lazy"
                       className="h-full w-24 object-cover object-top transition-transform duration-500 group-hover:scale-105"
                     />
@@ -106,12 +111,12 @@ export const AuthorsPage: React.FC<AuthorsPageProps> = ({
                     </div>
 
                     <h2 className="mt-1.5 font-display text-xl font-bold leading-snug text-[#16263B] transition-colors group-hover:text-[#9E7A19]">
-                      {memoir.authorName}
+                      {mInfo.authorName}
                     </h2>
 
-                    {memoir.authorRole && (
+                    {mInfo.authorRole && (
                       <p className="mt-1.5 text-xs leading-relaxed text-[#16263B]/65">
-                        {memoir.authorRole}
+                        {mInfo.authorRole}
                       </p>
                     )}
                   </div>
@@ -129,12 +134,12 @@ export const AuthorsPage: React.FC<AuthorsPageProps> = ({
                   }}
                   className="flex-1 cursor-pointer px-5 pb-4"
                 >
-                  {memoir.essayTitle && (
+                  {mInfo.essayTitle && (
                     <h3 className="mb-2 font-display text-lg font-bold italic text-[#9E7A19]">
-                      «{memoir.essayTitle}»
+                      «{mInfo.essayTitle}»
                     </h3>
                   )}
-                  {firstExcerpt && (
+                  {firstExcerpt && lang === 'kk' && (
                     <p className="line-clamp-3 font-serif text-[13.5px] leading-relaxed text-[#16263B]/75">
                       {firstExcerpt}
                     </p>
@@ -186,7 +191,7 @@ export const AuthorsPage: React.FC<AuthorsPageProps> = ({
                   {t.pagesUnit}
                 </p>
                 <p className="mt-1 font-display text-2xl font-bold group-hover:text-[#9E7A19]">
-                  {epilogueChapter.title}
+                  {getLocalizedChapterTitle(epilogueChapter.id, epilogueChapter.title, lang)}
                 </p>
               </div>
               <ArrowRight className="h-5 w-5 text-[#C59B27] transition-transform group-hover:translate-x-1" />
@@ -205,7 +210,7 @@ export const AuthorsPage: React.FC<AuthorsPageProps> = ({
                   {t.pagesUnit}
                 </p>
                 <p className="mt-1 font-display text-xl font-bold group-hover:text-[#9E7A19]">
-                  {backMatterChapter.title}
+                  {getLocalizedChapterTitle(backMatterChapter.id, backMatterChapter.title, lang)}
                 </p>
               </div>
               <ArrowRight className="h-5 w-5 text-[#C59B27] transition-transform group-hover:translate-x-1" />

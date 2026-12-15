@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { Camera, FileText, LayoutGrid, Search, SlidersHorizontal, ZoomIn } from 'lucide-react';
 import { archiveImages } from '../data/bookData';
+import { getLocalizedArchiveCaption } from '../data/bookTranslations';
 import { TRANSLATIONS } from '../i18n/translations';
 import type { BookImageItem, UiLanguage } from '../types/book';
 import { Navbar, type TopPageTab } from './Navbar';
@@ -35,11 +36,15 @@ export const PhotoArchivePage: React.FC<PhotoArchivePageProps> = ({
   const filteredImages = useMemo(() => {
     const q = filterQuery.trim().toLowerCase();
     if (!q) return archiveImages;
-    return archiveImages.filter(
-      (img) =>
-        img.caption.toLowerCase().includes(q) || String(img.pdfPage).includes(q)
-    );
-  }, [filterQuery]);
+    return archiveImages.filter((img) => {
+      const locCaption = getLocalizedArchiveCaption(img.id, img.caption, lang);
+      return (
+        img.caption.toLowerCase().includes(q) ||
+        locCaption.toLowerCase().includes(q) ||
+        String(img.pdfPage).includes(q)
+      );
+    });
+  }, [filterQuery, lang]);
 
   const handleOpenLightboxForImage = (
     img: BookImageItem,
@@ -118,7 +123,13 @@ export const PhotoArchivePage: React.FC<PhotoArchivePageProps> = ({
                   }`}
                 >
                   <SlidersHorizontal className="h-3.5 w-3.5 text-[#C59B27]" />
-                  <span>{lang === 'kk' ? 'Карусель' : 'Карусель'}</span>
+                  <span>
+                    {lang === 'kk'
+                      ? 'Карусель'
+                      : lang === 'ru'
+                      ? 'Карусель'
+                      : 'Carousel'}
+                  </span>
                 </button>
                 <button
                   type="button"
@@ -130,7 +141,9 @@ export const PhotoArchivePage: React.FC<PhotoArchivePageProps> = ({
                   }`}
                 >
                   <LayoutGrid className="h-3.5 w-3.5 text-[#C59B27]" />
-                  <span>{lang === 'kk' ? 'Тор' : 'Сетка'}</span>
+                  <span>
+                    {lang === 'kk' ? 'Тор' : lang === 'ru' ? 'Сетка' : 'Grid'}
+                  </span>
                 </button>
               </div>
             </div>
@@ -191,7 +204,7 @@ export const PhotoArchivePage: React.FC<PhotoArchivePageProps> = ({
 
                   <figcaption className="flex flex-1 flex-col justify-between p-5">
                     <p className="font-serif text-[14.5px] leading-relaxed text-[#16263B]/90">
-                      {photo.caption}
+                      {getLocalizedArchiveCaption(photo.id, photo.caption, lang)}
                     </p>
 
                     <div className="mt-4 flex items-center justify-between border-t border-[#16263B]/8 pt-3 text-xs">
