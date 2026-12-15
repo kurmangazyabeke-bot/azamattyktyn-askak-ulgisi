@@ -41,6 +41,7 @@ import { Navbar, type TopPageTab } from './Navbar';
 import { PhotoArchiveCarousel } from './PhotoArchiveCarousel';
 import { PhotoLightbox } from './PhotoLightbox';
 import { Reveal } from './Reveal';
+import { TypewriterBio } from './TypewriterBio';
 
 interface HomePageProps {
   lang: UiLanguage;
@@ -352,22 +353,9 @@ export const HomePage: React.FC<HomePageProps> = ({
                 </div>
               </div>
 
-              {/* Exact Official Back Cover Biography Paragraphs */}
+              {/* Exact Official Back Cover Biography Paragraphs with Live Typewriter Effect */}
               <div className="lg:col-span-8">
-                <div className="space-y-3 font-serif text-[13px] leading-relaxed text-[#FAF8F5]/88 sm:space-y-4 sm:text-[15.5px]">
-                  {bioData.paragraphs.map((para, i, arr) => (
-                    <p
-                      key={i}
-                      className={
-                        i === arr.length - 1
-                          ? 'pt-1 font-display text-lg font-semibold text-[#D9B650] sm:text-xl'
-                          : ''
-                      }
-                    >
-                      {para}
-                    </p>
-                  ))}
-                </div>
+                <TypewriterBio paragraphs={bioData.paragraphs} langKey={lang} />
               </div>
             </div>
           </div>
