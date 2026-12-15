@@ -24,7 +24,7 @@ export const AmbientBookBackdrop: React.FC = () => {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[1] overflow-hidden select-none"
+      className="pointer-events-none fixed inset-0 z-[25] overflow-hidden select-none"
     >
       {/* Warm ambient breathing halos */}
       <div className="animate-glow-pulse absolute -left-32 top-[12%] h-[420px] w-[420px] rounded-full bg-[#C59B27]/[0.06] blur-3xl" />
