@@ -515,9 +515,81 @@
   animation: goldShimmer 0.9s ease-out forwards;
 }
 
+/* ========================================================================= */
+/* AMBIENT PLATFORM BACKGROUND ANIMATIONS (ALL PAGES)                        */
+/* ========================================================================= */
+@keyframes slowSpinClockwise {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes slowSpinCounter {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes moteRise {
+  0% {
+    transform: translateY(20px) translateX(0px) rotate(45deg) scale(0.7);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.42;
+  }
+  60% {
+    transform: translateY(-90px) translateX(18px) rotate(90deg) scale(1);
+    opacity: 0.28;
+  }
+  100% {
+    transform: translateY(-190px) translateX(-10px) rotate(135deg) scale(0.65);
+    opacity: 0;
+  }
+}
+
+@keyframes motifDrift {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px) rotate(0deg);
+  }
+  33% {
+    transform: translateY(-16px) translateX(10px) rotate(4deg);
+  }
+  66% {
+    transform: translateY(10px) translateX(-8px) rotate(-3deg);
+  }
+}
+
+.animate-ornament-cw {
+  animation: slowSpinClockwise 90s linear infinite;
+}
+
+.animate-ornament-ccw {
+  animation: slowSpinCounter 110s linear infinite;
+}
+
+.animate-mote {
+  animation: moteRise var(--mote-dur, 14s) ease-in-out var(--mote-delay, 0s) infinite;
+}
+
+.animate-motif-drift {
+  animation: motifDrift var(--drift-dur, 16s) ease-in-out var(--drift-delay, 0s) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-book-float,
   .animate-glow-pulse,
+  .animate-ornament-cw,
+  .animate-ornament-ccw,
+  .animate-mote,
+  .animate-motif-drift,
   .animate-route-enter,
   .animate-page-next,
   .animate-page-prev,

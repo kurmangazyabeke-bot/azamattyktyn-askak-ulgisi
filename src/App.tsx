@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { AmbientBookBackdrop } from './components/AmbientBookBackdrop';
 import { AuthorsPage } from './components/AuthorsPage';
 import { HomePage } from './components/HomePage';
 import type { TopPageTab } from './components/Navbar';
@@ -117,76 +118,85 @@ export const App: React.FC = () => {
     handleOpenReader(sec.id, pdfPage, memoir?.id ?? null, 'pdf', null);
   };
 
-  if (route.view === 'reader') {
-    return (
-      <div key="route-reader" className="animate-route-enter">
-        <ReaderView
-          sectionId={route.sectionId}
-          targetPage={route.targetPage}
-          targetMemoirId={route.targetMemoirId}
-          targetParagraphId={route.targetParagraphId}
-          targetScrollY={route.targetScrollY}
-          initialViewMode={route.initialViewMode}
-          resumedProgress={route.resumedProgress}
-          currentProgress={progress}
-          lang={lang}
-          onChangeLang={setLang}
-          onSelectTab={handleSelectTab}
-          onNavigateSection={handleOpenReader}
-          onSaveProgress={saveProgress}
-        />
-      </div>
-    );
-  }
+  const renderView = () => {
+    if (route.view === 'reader') {
+      return (
+        <div key="route-reader" className="animate-route-enter relative z-10">
+          <ReaderView
+            sectionId={route.sectionId}
+            targetPage={route.targetPage}
+            targetMemoirId={route.targetMemoirId}
+            targetParagraphId={route.targetParagraphId}
+            targetScrollY={route.targetScrollY}
+            initialViewMode={route.initialViewMode}
+            resumedProgress={route.resumedProgress}
+            currentProgress={progress}
+            lang={lang}
+            onChangeLang={setLang}
+            onSelectTab={handleSelectTab}
+            onNavigateSection={handleOpenReader}
+            onSaveProgress={saveProgress}
+          />
+        </div>
+      );
+    }
 
-  if (route.view === 'archive') {
+    if (route.view === 'archive') {
+      return (
+        <div key="route-archive" className="animate-route-enter relative z-10">
+          <PhotoArchivePage
+            lang={lang}
+            onChangeLang={setLang}
+            hasProgress={Boolean(progress)}
+            onSelectTab={handleSelectTab}
+            onOpenReader={handleSmartOpenReader}
+            onOpenPageInPdf={handleOpenPageInPdf}
+          />
+        </div>
+      );
+    }
+
+    if (route.view === 'authors') {
+      return (
+        <div key="route-authors" className="animate-route-enter relative z-10">
+          <AuthorsPage
+            lang={lang}
+            onChangeLang={setLang}
+            hasProgress={Boolean(progress)}
+            onSelectTab={handleSelectTab}
+            onOpenReader={handleSmartOpenReader}
+            onOpenMemoir={(memoirId, startPage) =>
+              handleOpenReader(memoirsChapter.id, startPage, memoirId, 'text', null)
+            }
+            onOpenSection={(sectionId, startPage) =>
+              handleOpenReader(sectionId, startPage, null, 'text', null)
+            }
+            onOpenPageInPdf={handleOpenPageInPdf}
+          />
+        </div>
+      );
+    }
+
     return (
-      <div key="route-archive" className="animate-route-enter">
-        <PhotoArchivePage
+      <div key="route-home" className="animate-route-enter relative z-10">
+        <HomePage
           lang={lang}
           onChangeLang={setLang}
-          hasProgress={Boolean(progress)}
+          progress={progress}
+          onClearProgress={clearProgress}
           onSelectTab={handleSelectTab}
-          onOpenReader={handleSmartOpenReader}
+          onOpenReader={(secId, page, memId) => handleOpenReader(secId, page, memId)}
           onOpenPageInPdf={handleOpenPageInPdf}
         />
       </div>
     );
-  }
-
-  if (route.view === 'authors') {
-    return (
-      <div key="route-authors" className="animate-route-enter">
-        <AuthorsPage
-          lang={lang}
-          onChangeLang={setLang}
-          hasProgress={Boolean(progress)}
-          onSelectTab={handleSelectTab}
-          onOpenReader={handleSmartOpenReader}
-          onOpenMemoir={(memoirId, startPage) =>
-            handleOpenReader(memoirsChapter.id, startPage, memoirId, 'text', null)
-          }
-          onOpenSection={(sectionId, startPage) =>
-            handleOpenReader(sectionId, startPage, null, 'text', null)
-          }
-          onOpenPageInPdf={handleOpenPageInPdf}
-        />
-      </div>
-    );
-  }
+  };
 
   return (
-    <div key="route-home" className="animate-route-enter">
-      <HomePage
-        lang={lang}
-        onChangeLang={setLang}
-        progress={progress}
-        onClearProgress={clearProgress}
-        onSelectTab={handleSelectTab}
-        onOpenReader={(secId, page, memId) => handleOpenReader(secId, page, memId)}
-        onOpenPageInPdf={handleOpenPageInPdf}
-      />
-    </div>
+    <>
+      <AmbientBookBackdrop />
+      {renderView()}
+    </>
   );
 };
 
