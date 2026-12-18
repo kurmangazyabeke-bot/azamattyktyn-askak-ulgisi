@@ -37,6 +37,7 @@ import type { ReadingProgress, UiLanguage } from '../types/book';
 import { ChaptersCarousel } from './ChaptersCarousel';
 import { InteractiveBookCover } from './InteractiveBookCover';
 import { KazakhOrnament } from './KazakhOrnament';
+import { MemoirsConstellation } from './MemoirsConstellation';
 import { Navbar, type TopPageTab } from './Navbar';
 import { PhotoArchiveCarousel } from './PhotoArchiveCarousel';
 import { PhotoLightbox } from './PhotoLightbox';
@@ -521,6 +522,11 @@ export const HomePage: React.FC<HomePageProps> = ({
                 {memoirsChapter.startPage}–{memoirsChapter.endPage} {t.pagesUnit}
               </span>
             </div>
+
+            {/* Interactive Radial Relationship Constellation (Hero + 9 Memoir Authors) */}
+            <Reveal variant="up">
+              <MemoirsConstellation lang={lang} onOpenMemoir={onOpenReader} />
+            </Reveal>
 
             <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {allMemoirs.map((memoir, idx) => {

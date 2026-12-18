@@ -12,6 +12,7 @@ import {
 } from '../data/bookTranslations';
 import { TRANSLATIONS } from '../i18n/translations';
 import type { UiLanguage } from '../types/book';
+import { MemoirsConstellation } from './MemoirsConstellation';
 import { Navbar, type TopPageTab } from './Navbar';
 import { Reveal } from './Reveal';
 
@@ -69,6 +70,19 @@ export const AuthorsPage: React.FC<AuthorsPageProps> = ({
 
       {/* Grid of ALL 9 Memoir Authors */}
       <main className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <Reveal variant="up">
+          <MemoirsConstellation
+            lang={lang}
+            onOpenMemoir={(chapterId, pdfPage, memoirId) => {
+              if (memoirId) {
+                onOpenMemoir(memoirId, pdfPage);
+              } else {
+                onOpenSection(chapterId, pdfPage);
+              }
+            }}
+          />
+        </Reveal>
+
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {allMemoirs.map((memoir, idx) => {
             const firstExcerpt =
