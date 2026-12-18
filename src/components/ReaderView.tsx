@@ -43,6 +43,7 @@ import {
 import { useReaderTools } from '../hooks/useReaderTools';
 import type { SaveProgressPayload } from '../hooks/useReadingProgress';
 import { TRANSLATIONS } from '../i18n/translations';
+import type { AuthUser } from '../types/articles';
 import type {
   BookImageItem,
   BookParagraphBlock,
@@ -70,8 +71,10 @@ interface ReaderViewProps {
   resumedProgress?: ReadingProgress | null;
   currentProgress: ReadingProgress | null;
   lang: UiLanguage;
+  user?: AuthUser | null;
   onChangeLang: (lang: UiLanguage) => void;
   onSelectTab: (tab: Exclude<TopPageTab, 'reader'>) => void;
+  onOpenAuth?: () => void;
   onNavigateSection: (
     sectionId: string,
     pdfPage?: number,
@@ -160,10 +163,12 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
   resumedProgress,
   currentProgress,
   lang,
+  user = null,
   onChangeLang,
   onSelectTab,
   onNavigateSection,
   onSaveProgress,
+  onOpenAuth,
 }) => {
   const t = TRANSLATIONS[lang];
   const section = getSectionById(sectionId);
@@ -858,9 +863,11 @@ export const ReaderView: React.FC<ReaderViewProps> = ({
       <Navbar
         lang={lang}
         activeTab="reader"
+        user={user}
         onChangeLang={onChangeLang}
         onSelectTab={onSelectTab}
         onOpenReader={() => {}}
+        onOpenAuth={onOpenAuth}
         hasProgress={Boolean(currentProgress)}
       />
 

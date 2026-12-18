@@ -3,6 +3,7 @@ import { Camera, FileText, LayoutGrid, Search, SlidersHorizontal, ZoomIn } from 
 import { archiveImages } from '../data/bookData';
 import { getLocalizedArchiveCaption } from '../data/bookTranslations';
 import { TRANSLATIONS } from '../i18n/translations';
+import type { AuthUser } from '../types/articles';
 import type { BookImageItem, UiLanguage } from '../types/book';
 import { Navbar, type TopPageTab } from './Navbar';
 import { PhotoArchiveCarousel } from './PhotoArchiveCarousel';
@@ -10,20 +11,24 @@ import { PhotoLightbox } from './PhotoLightbox';
 
 interface PhotoArchivePageProps {
   lang: UiLanguage;
+  user?: AuthUser | null;
   onChangeLang: (lang: UiLanguage) => void;
   hasProgress: boolean;
   onSelectTab: (tab: Exclude<TopPageTab, 'reader'>) => void;
   onOpenReader: () => void;
   onOpenPageInPdf: (pdfPage: number) => void;
+  onOpenAuth?: () => void;
 }
 
 export const PhotoArchivePage: React.FC<PhotoArchivePageProps> = ({
   lang,
+  user = null,
   onChangeLang,
   hasProgress,
   onSelectTab,
   onOpenReader,
   onOpenPageInPdf,
+  onOpenAuth,
 }) => {
   const t = TRANSLATIONS[lang];
   const [filterQuery, setFilterQuery] = useState('');
@@ -64,9 +69,11 @@ export const PhotoArchivePage: React.FC<PhotoArchivePageProps> = ({
       <Navbar
         lang={lang}
         activeTab="archive"
+        user={user}
         onChangeLang={onChangeLang}
         onSelectTab={onSelectTab}
         onOpenReader={onOpenReader}
+        onOpenAuth={onOpenAuth}
         hasProgress={hasProgress}
       />
 

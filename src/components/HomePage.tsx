@@ -6,6 +6,7 @@ import {
   BookOpen,
   Camera,
   ChevronRight,
+  FilePlus2,
   FileText,
   Info,
   RotateCcw,
@@ -33,7 +34,10 @@ import {
   LOCALIZED_META,
 } from '../data/bookTranslations';
 import { TRANSLATIONS } from '../i18n/translations';
+import type { AuthUser, CommunityArticle } from '../types/articles';
 import type { ReadingProgress, UiLanguage } from '../types/book';
+import { ArticleCard } from './ArticleCard';
+import { ArticleReaderModal } from './ArticleReaderModal';
 import { ChaptersCarousel } from './ChaptersCarousel';
 import { InteractiveBookCover } from './InteractiveBookCover';
 import { KazakhOrnament } from './KazakhOrnament';
@@ -47,12 +51,15 @@ import { TypewriterBio } from './TypewriterBio';
 
 interface HomePageProps {
   lang: UiLanguage;
+  user: AuthUser | null;
+  articles: CommunityArticle[];
   onChangeLang: (lang: UiLanguage) => void;
   progress: ReadingProgress | null;
   onClearProgress: () => void;
   onSelectTab: (tab: Exclude<TopPageTab, 'reader'>) => void;
   onOpenReader: (sectionId: string, pdfPage?: number, memoirId?: string | null) => void;
   onOpenPageInPdf: (pdfPage: number) => void;
+  onOpenAuth: () => void;
 }
 
 // Curated 8-photo preview indices from the 20 archive photos (pp. 98-113)
@@ -69,15 +76,20 @@ const ARCHIVE_PREVIEW_IDS = [
 
 export const HomePage: React.FC<HomePageProps> = ({
   lang,
+  user,
+  articles,
   onChangeLang,
   progress,
   onClearProgress,
   onSelectTab,
   onOpenReader,
   onOpenPageInPdf,
+  onOpenAuth,
 }) => {
   const t = TRANSLATIONS[lang];
   const meta = LOCALIZED_META[lang];
+  const [activeArticle, setActiveArticle] = useState<CommunityArticle | null>(null);
+  const featuredArticles = articles.slice(0, 6);
   const annotationParagraphs =
     lang === 'kk' ? originalAnnotationParagraphs : LOCALIZED_ANNOTATION[lang];
   const bioData =
@@ -113,10 +125,12 @@ export const HomePage: React.FC<HomePageProps> = ({
       <Navbar
         lang={lang}
         activeTab="home"
+        user={user}
         onChangeLang={onChangeLang}
         onSelectTab={onSelectTab}
         hasProgress={Boolean(progress)}
         onOpenReader={handleSmartReadClick}
+        onOpenAuth={onOpenAuth}
       />
 
       {/* ================================================================= */}
@@ -696,10 +710,133 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* Sculpted Dome Arch Transition: Photo Chronicle -> Colophon Footer */}
+      {/* Soft S-Wave Transition: Photo Chronicle -> Community Articles */}
+      <SectionDivider
+        variant="soft-wave"
+        topColor="#F3EFE8"
+        bottomColor="#FAF8F5"
+        showMedallion={false}
+      />
+
+      {/* ================================================================= */}
+      {/* 4. COMMUNITY ARTICLES SECTION (MAX 6 ARTICLES = 2 ROWS x 3 COLS)  */}
+      {/* ================================================================= */}
+      <section
+        id="articles"
+        className="scroll-mt-20 bg-[#FAF8F5] py-12 sm:py-16"
+      >
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-9 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C59B27]">
+                {lang === 'en'
+                  ? 'READERS & AUTHORS'
+                  : lang === 'ru'
+                  ? 'СТАТЬИ ЧИТАТЕЛЕЙ'
+                  : 'ОҚЫРМАНДАР МАҚАЛАЛАРЫ'}
+              </p>
+              <h2 className="mt-1.5 font-display text-2xl font-bold text-[#16263B] sm:text-4xl">
+                {lang === 'en'
+                  ? 'Published Articles'
+                  : lang === 'ru'
+                  ? 'Опубликованные статьи'
+                  : 'Жарияланған мақалалар'}
+              </h2>
+              <p className="mt-1.5 max-w-2xl text-xs text-[#16263B]/65 sm:mt-2 sm:text-sm">
+                {lang === 'en'
+                  ? 'Articles and memoirs submitted through personal cabinets and approved by the administrator.'
+                  : lang === 'ru'
+                  ? 'Статьи и воспоминания пользователей, прошедшие модерацию администратора.'
+                  : 'Жеке кабинет арқылы жіберіліп, әкімші модерациясынан өткен мақалалар мен естеліктер.'}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onSelectTab('cabinet')}
+              className="inline-flex items-center gap-2 self-start rounded-xl border border-[#C59B27]/50 bg-white px-4 py-2.5 text-xs font-semibold text-[#16263B] shadow-sm transition-all hover:border-[#C59B27] hover:bg-[#16263B] hover:text-[#FAF8F5] sm:self-auto sm:text-sm"
+            >
+              <FilePlus2 className="h-4 w-4 text-[#C59B27]" />
+              <span>
+                {lang === 'en'
+                  ? 'Submit Article'
+                  : lang === 'ru'
+                  ? 'Отправить статью'
+                  : 'Мақала жіберу'}
+              </span>
+            </button>
+          </div>
+
+          {featuredArticles.length === 0 ? (
+            <div className="rounded-3xl border border-[#16263B]/10 bg-white/90 px-6 py-10 text-center shadow-card">
+              <BookOpen className="mx-auto h-9 w-9 text-[#C59B27]" />
+              <p className="mt-3 font-display text-xl font-bold text-[#16263B]">
+                {lang === 'en'
+                  ? 'No published articles yet'
+                  : lang === 'ru'
+                  ? 'Пока нет опубликованных статей'
+                  : 'Әзірге жарияланған мақалалар жоқ'}
+              </p>
+              <p className="mx-auto mt-1.5 max-w-md text-xs text-[#16263B]/65 sm:text-sm">
+                {lang === 'en'
+                  ? 'Sign in to your cabinet to submit the first article with a cover image for moderation.'
+                  : lang === 'ru'
+                  ? 'Войдите в личный кабинет и отправьте первую статью с обложкой на модерацию.'
+                  : 'Жеке кабинетке кіріп, алғашқы мақалаңызды мұқабасымен бірге модерацияға жіберіңіз.'}
+              </p>
+              <button
+                type="button"
+                onClick={() => onSelectTab('cabinet')}
+                className="mt-5 inline-flex items-center gap-2 rounded-xl bg-[#16263B] px-5 py-2.5 text-xs font-semibold text-[#FAF8F5] shadow-sm transition-colors hover:bg-[#1E314A] sm:text-sm"
+              >
+                <FilePlus2 className="h-4 w-4 text-[#D9B650]" />
+                <span>
+                  {lang === 'en'
+                    ? 'Open Cabinet'
+                    : lang === 'ru'
+                    ? 'Открыть кабинет'
+                    : 'Жеке кабинетке өту'}
+                </span>
+              </button>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+              {featuredArticles.map((art, idx) => (
+                <Reveal key={art.id} variant="up" delayMs={(idx % 3) * 70}>
+                  <ArticleCard
+                    article={art}
+                    lang={lang}
+                    onRead={setActiveArticle}
+                  />
+                </Reveal>
+              ))}
+            </div>
+          )}
+
+          {/* Bottom "Барлық мақалалар" / "Все статьи" button */}
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              onClick={() => onSelectTab('articles')}
+              className="inline-flex items-center gap-2 rounded-xl bg-[#16263B] px-6 py-3 text-sm font-semibold text-[#FAF8F5] shadow-md transition-all hover:-translate-y-0.5 hover:bg-[#223754]"
+            >
+              <span>
+                {lang === 'en'
+                  ? 'All Articles'
+                  : lang === 'ru'
+                  ? 'Все статьи'
+                  : 'Барлық мақалалар'}
+              </span>
+              <ArrowRight className="h-4 w-4 text-[#C59B27]" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Sculpted Dome Arch Transition: Community Articles -> Colophon Footer */}
       <SectionDivider
         variant="arch-up"
-        topColor="#F3EFE8"
+        topColor="#FAF8F5"
         bottomColor="#16263B"
         showMedallion
       />
@@ -777,6 +914,15 @@ export const HomePage: React.FC<HomePageProps> = ({
             )
           }
           onOpenInPdf={(pdfPage) => onOpenPageInPdf(pdfPage)}
+        />
+      )}
+
+      {/* Community Article Full Reader Modal */}
+      {activeArticle && (
+        <ArticleReaderModal
+          article={activeArticle}
+          lang={lang}
+          onClose={() => setActiveArticle(null)}
         />
       )}
     </div>

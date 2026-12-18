@@ -1,31 +1,74 @@
 import React, { useState } from 'react';
-import { BookOpen, Camera, Globe, Home, Menu, Users, X } from 'lucide-react';
+import {
+  BookOpen,
+  Camera,
+  FileText,
+  Globe,
+  Home,
+  LogIn,
+  Menu,
+  Shield,
+  User,
+  Users,
+  X,
+} from 'lucide-react';
 import { LOCALIZED_META } from '../data/bookTranslations';
 import { TRANSLATIONS } from '../i18n/translations';
+import type { AuthUser } from '../types/articles';
 import type { UiLanguage } from '../types/book';
 
-export type TopPageTab = 'home' | 'archive' | 'authors' | 'reader';
+export type TopPageTab =
+  | 'home'
+  | 'archive'
+  | 'authors'
+  | 'articles'
+  | 'cabinet'
+  | 'reader';
 
 interface NavbarProps {
   lang: UiLanguage;
   activeTab: TopPageTab;
+  user?: AuthUser | null;
   onChangeLang: (lang: UiLanguage) => void;
   onSelectTab: (tab: Exclude<TopPageTab, 'reader'>) => void;
   onOpenReader: () => void;
+  onOpenAuth?: () => void;
   hasProgress: boolean;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   lang,
   activeTab,
+  user = null,
   onChangeLang,
   onSelectTab,
   onOpenReader,
+  onOpenAuth,
   hasProgress,
 }) => {
   const t = TRANSLATIONS[lang];
   const meta = LOCALIZED_META[lang];
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const navArticlesLabel =
+    lang === 'en' ? 'Articles' : lang === 'ru' ? 'Статьи' : 'Мақалалар';
+  const navCabinetLabel = user
+    ? user.role === 'admin'
+      ? lang === 'en'
+        ? 'Admin'
+        : lang === 'ru'
+        ? 'Админ'
+        : 'Әкімші'
+      : lang === 'en'
+      ? 'Cabinet'
+      : lang === 'ru'
+      ? 'Кабинет'
+      : 'Кабинет'
+    : lang === 'en'
+    ? 'Sign In'
+    : lang === 'ru'
+    ? 'Войти'
+    : 'Кіру';
 
   const handleNavClick = (tab: Exclude<TopPageTab, 'reader'>) => {
     setMobileMenuOpen(false);
@@ -91,7 +134,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={() => handleNavClick('authors')}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
+            className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors ${
               activeTab === 'authors'
                 ? 'bg-[#16263B]/10 font-semibold text-[#16263B]'
                 : 'text-[#16263B]/70 hover:text-[#16263B]'
@@ -99,6 +142,19 @@ export const Navbar: React.FC<NavbarProps> = ({
           >
             <Users className="h-3.5 w-3.5 text-[#C59B27]" />
             <span>{t.navAuthors}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => handleNavClick('articles')}
+            className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors ${
+              activeTab === 'articles'
+                ? 'bg-[#16263B]/10 font-semibold text-[#16263B]'
+                : 'text-[#16263B]/70 hover:text-[#16263B]'
+            }`}
+          >
+            <FileText className="h-3.5 w-3.5 text-[#C59B27]" />
+            <span>{navArticlesLabel}</span>
           </button>
         </nav>
 
@@ -131,6 +187,31 @@ export const Navbar: React.FC<NavbarProps> = ({
               </button>
             ))}
           </div>
+
+          <button
+            type="button"
+            onClick={() => {
+              if (!user && onOpenAuth) {
+                onOpenAuth();
+              } else {
+                handleNavClick('cabinet');
+              }
+            }}
+            className={`hidden items-center gap-1.5 rounded-lg border px-3 py-2 text-xs font-semibold transition-all md:inline-flex ${
+              activeTab === 'cabinet'
+                ? 'border-[#C59B27] bg-[#C59B27]/15 text-[#16263B]'
+                : 'border-[#16263B]/15 bg-white text-[#16263B] hover:border-[#C59B27]'
+            }`}
+          >
+            {user?.role === 'admin' ? (
+              <Shield className="h-3.5 w-3.5 text-[#C59B27]" />
+            ) : user ? (
+              <User className="h-3.5 w-3.5 text-[#C59B27]" />
+            ) : (
+              <LogIn className="h-3.5 w-3.5 text-[#C59B27]" />
+            )}
+            <span>{navCabinetLabel}</span>
+          </button>
 
           <button
             type="button"
@@ -207,6 +288,45 @@ export const Navbar: React.FC<NavbarProps> = ({
             >
               <Users className="h-4 w-4 text-[#C59B27]" />
               <span>{t.navAuthors}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => handleNavClick('articles')}
+              className={`flex items-center gap-3 rounded-xl px-3.5 py-3 text-left text-sm font-semibold transition-colors ${
+                activeTab === 'articles'
+                  ? 'bg-[#16263B] text-[#FAF8F5]'
+                  : 'bg-white text-[#16263B] ring-1 ring-[#16263B]/10 hover:bg-[#F3EFE8]'
+              }`}
+            >
+              <FileText className="h-4 w-4 text-[#C59B27]" />
+              <span>{navArticlesLabel}</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                if (!user && onOpenAuth) {
+                  onOpenAuth();
+                } else {
+                  handleNavClick('cabinet');
+                }
+              }}
+              className={`flex items-center gap-3 rounded-xl px-3.5 py-3 text-left text-sm font-semibold transition-colors ${
+                activeTab === 'cabinet'
+                  ? 'bg-[#16263B] text-[#FAF8F5]'
+                  : 'bg-white text-[#16263B] ring-1 ring-[#16263B]/10 hover:bg-[#F3EFE8]'
+              }`}
+            >
+              {user?.role === 'admin' ? (
+                <Shield className="h-4 w-4 text-[#C59B27]" />
+              ) : user ? (
+                <User className="h-4 w-4 text-[#C59B27]" />
+              ) : (
+                <LogIn className="h-4 w-4 text-[#C59B27]" />
+              )}
+              <span>{navCabinetLabel}</span>
             </button>
 
             <button

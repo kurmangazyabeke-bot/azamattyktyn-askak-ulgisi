@@ -1,10 +1,20 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { AmbientBookBackdrop } from './components/AmbientBookBackdrop';
+import { ArticlesPage } from './components/ArticlesPage';
+import { AuthModal } from './components/AuthModal';
 import { AuthorsPage } from './components/AuthorsPage';
+import { CabinetPage } from './components/CabinetPage';
 import { HomePage } from './components/HomePage';
 import type { TopPageTab } from './components/Navbar';
 import { PhotoArchivePage } from './components/PhotoArchivePage';
 import { ReaderView } from './components/ReaderView';
+import {
+  clearSession,
+  fetchPublicArticles,
+  getStoredUser,
+  verifySession,
+} from './services/articlesApi';
+import type { AuthUser, CommunityArticle } from './types/articles';
 import {
   getMemoirByPage,
   getSectionByPage,
@@ -25,6 +35,8 @@ type AppRoute =
   | { view: 'home' }
   | { view: 'archive' }
   | { view: 'authors' }
+  | { view: 'articles' }
+  | { view: 'cabinet' }
   | {
       view: 'reader';
       sectionId: string;
@@ -39,6 +51,30 @@ type AppRoute =
 export const App: React.FC = () => {
   const [lang, setLang] = useState<UiLanguage>('kk');
   const { progress, saveProgress, clearProgress } = useReadingProgress();
+  const [user, setUser] = useState<AuthUser | null>(() => getStoredUser());
+  const [authModalMode, setAuthModalMode] = useState<'login' | 'register' | null>(null);
+  const [publicArticles, setPublicArticles] = useState<CommunityArticle[]>([]);
+
+  const reloadPublicArticles = useCallback(async () => {
+    try {
+      const list = await fetchPublicArticles();
+      setPublicArticles(list);
+    } catch {
+      // ignore
+    }
+  }, []);
+
+  useEffect(() => {
+    verifySession().then((verified) => {
+      setUser(verified);
+    });
+    reloadPublicArticles();
+  }, [reloadPublicArticles]);
+
+  const handleLogout = () => {
+    clearSession();
+    setUser(null);
+  };
 
   // Auto-restore reading position on revisit if saved progress exists in localStorage
   const [route, setRoute] = useState<AppRoute>(() => {
@@ -132,10 +168,12 @@ export const App: React.FC = () => {
             resumedProgress={route.resumedProgress}
             currentProgress={progress}
             lang={lang}
+            user={user}
             onChangeLang={setLang}
             onSelectTab={handleSelectTab}
             onNavigateSection={handleOpenReader}
             onSaveProgress={saveProgress}
+            onOpenAuth={() => setAuthModalMode('login')}
           />
         </div>
       );
@@ -146,11 +184,13 @@ export const App: React.FC = () => {
         <div key="route-archive" className="animate-route-enter relative z-10">
           <PhotoArchivePage
             lang={lang}
+            user={user}
             onChangeLang={setLang}
             hasProgress={Boolean(progress)}
             onSelectTab={handleSelectTab}
             onOpenReader={handleSmartOpenReader}
             onOpenPageInPdf={handleOpenPageInPdf}
+            onOpenAuth={() => setAuthModalMode('login')}
           />
         </div>
       );
@@ -161,6 +201,7 @@ export const App: React.FC = () => {
         <div key="route-authors" className="animate-route-enter relative z-10">
           <AuthorsPage
             lang={lang}
+            user={user}
             onChangeLang={setLang}
             hasProgress={Boolean(progress)}
             onSelectTab={handleSelectTab}
@@ -172,6 +213,42 @@ export const App: React.FC = () => {
               handleOpenReader(sectionId, startPage, null, 'text', null)
             }
             onOpenPageInPdf={handleOpenPageInPdf}
+            onOpenAuth={() => setAuthModalMode('login')}
+          />
+        </div>
+      );
+    }
+
+    if (route.view === 'articles') {
+      return (
+        <div key="route-articles" className="animate-route-enter relative z-10">
+          <ArticlesPage
+            lang={lang}
+            user={user}
+            articles={publicArticles}
+            hasProgress={Boolean(progress)}
+            onChangeLang={setLang}
+            onSelectTab={handleSelectTab}
+            onOpenReader={handleSmartOpenReader}
+            onOpenAuth={() => setAuthModalMode('login')}
+          />
+        </div>
+      );
+    }
+
+    if (route.view === 'cabinet') {
+      return (
+        <div key="route-cabinet" className="animate-route-enter relative z-10">
+          <CabinetPage
+            lang={lang}
+            user={user}
+            hasProgress={Boolean(progress)}
+            onChangeLang={setLang}
+            onSelectTab={handleSelectTab}
+            onOpenReader={handleSmartOpenReader}
+            onOpenAuth={(mode) => setAuthModalMode(mode)}
+            onLogout={handleLogout}
+            onPublicArticlesChanged={reloadPublicArticles}
           />
         </div>
       );
@@ -181,12 +258,15 @@ export const App: React.FC = () => {
       <div key="route-home" className="animate-route-enter relative z-10">
         <HomePage
           lang={lang}
+          user={user}
+          articles={publicArticles}
           onChangeLang={setLang}
           progress={progress}
           onClearProgress={clearProgress}
           onSelectTab={handleSelectTab}
           onOpenReader={(secId, page, memId) => handleOpenReader(secId, page, memId)}
           onOpenPageInPdf={handleOpenPageInPdf}
+          onOpenAuth={() => setAuthModalMode('login')}
         />
       </div>
     );
@@ -196,6 +276,18 @@ export const App: React.FC = () => {
     <>
       <AmbientBookBackdrop />
       {renderView()}
+      {authModalMode && (
+        <AuthModal
+          lang={lang}
+          initialMode={authModalMode}
+          onClose={() => setAuthModalMode(null)}
+          onSuccess={(loggedInUser) => {
+            setUser(loggedInUser);
+            setRoute({ view: 'cabinet' });
+            window.scrollTo({ top: 0, behavior: 'auto' });
+          }}
+        />
+      )}
     </>
   );
 };

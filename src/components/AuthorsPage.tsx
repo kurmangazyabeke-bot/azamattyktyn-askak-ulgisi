@@ -11,6 +11,7 @@ import {
   getLocalizedMemoirInfo,
 } from '../data/bookTranslations';
 import { TRANSLATIONS } from '../i18n/translations';
+import type { AuthUser } from '../types/articles';
 import type { UiLanguage } from '../types/book';
 import { MemoirsConstellation } from './MemoirsConstellation';
 import { Navbar, type TopPageTab } from './Navbar';
@@ -18,6 +19,7 @@ import { Reveal } from './Reveal';
 
 interface AuthorsPageProps {
   lang: UiLanguage;
+  user?: AuthUser | null;
   onChangeLang: (lang: UiLanguage) => void;
   hasProgress: boolean;
   onSelectTab: (tab: Exclude<TopPageTab, 'reader'>) => void;
@@ -25,10 +27,12 @@ interface AuthorsPageProps {
   onOpenMemoir: (memoirId: string, startPage: number) => void;
   onOpenSection: (sectionId: string, startPage: number) => void;
   onOpenPageInPdf: (pdfPage: number) => void;
+  onOpenAuth?: () => void;
 }
 
 export const AuthorsPage: React.FC<AuthorsPageProps> = ({
   lang,
+  user = null,
   onChangeLang,
   hasProgress,
   onSelectTab,
@@ -36,6 +40,7 @@ export const AuthorsPage: React.FC<AuthorsPageProps> = ({
   onOpenMemoir,
   onOpenSection,
   onOpenPageInPdf,
+  onOpenAuth,
 }) => {
   const t = TRANSLATIONS[lang];
 
@@ -44,9 +49,11 @@ export const AuthorsPage: React.FC<AuthorsPageProps> = ({
       <Navbar
         lang={lang}
         activeTab="authors"
+        user={user}
         onChangeLang={onChangeLang}
         onSelectTab={onSelectTab}
         onOpenReader={onOpenReader}
+        onOpenAuth={onOpenAuth}
         hasProgress={hasProgress}
       />
 
