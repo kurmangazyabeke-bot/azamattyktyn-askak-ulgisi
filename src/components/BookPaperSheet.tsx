@@ -300,7 +300,7 @@ export const BookPaperSheet: React.FC<BookPaperSheetProps> = ({
         {/* TOP RUNNING BOOK HEADER */}
         <div className="relative z-20 mb-5 flex items-center justify-between gap-2 border-b border-[#C59B27]/30 pb-2.5 text-[11px] font-medium">
           <span className={`truncate font-serif italic ${mutedClass}`}>
-            {meta.title}
+            {meta.fullTitle}
           </span>
           <div className="flex shrink-0 items-center gap-2">
             {interactive && isTranslating && lang !== 'kk' && (
@@ -348,7 +348,7 @@ export const BookPaperSheet: React.FC<BookPaperSheetProps> = ({
             <div className="flex flex-col items-center justify-center py-6 text-center">
               <img
                 src={assetUrl('/images/cover/front.jpg')}
-                alt={bookMetadata.title}
+                alt={meta.fullTitle}
                 className="max-h-[540px] w-auto rounded-md border border-[#C59B27]/40 shadow-book"
               />
               <p className={`mt-4 font-serif text-xs ${mutedClass}`}>

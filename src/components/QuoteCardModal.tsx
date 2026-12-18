@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Download, X } from 'lucide-react';
 import { bookMetadata } from '../data/bookData';
+import { LOCALIZED_META } from '../data/bookTranslations';
 import { TRANSLATIONS } from '../i18n/translations';
 import type { UiLanguage } from '../types/book';
 
@@ -74,8 +75,10 @@ function wrapCanvasText(
 function drawQuoteCard(
   canvas: HTMLCanvasElement,
   quote: QuoteCardInput,
-  paletteKey: CardPaletteKey
+  paletteKey: CardPaletteKey,
+  lang: UiLanguage
 ) {
+  const meta = LOCALIZED_META[lang];
   const W = 1080;
   const H = 1350;
   canvas.width = W;
@@ -130,15 +133,21 @@ function drawQuoteCard(
   ctx.fillText('ЕСТЕЛІК КІТАП • 2026', W / 2, 148);
 
   ctx.fillStyle = p.text;
-  ctx.font = '700 44px "Cormorant Garamond", "Lora", Georgia, serif';
-  ctx.fillText(`«${bookMetadata.title}»`, W / 2, 206);
+  ctx.font = '700 34px "Cormorant Garamond", "Lora", Georgia, serif';
+  const titleLines = wrapCanvasText(ctx, `«${meta.fullTitle}»`, W - 190).slice(0, 2);
+  let titleY = 196;
+  for (const tl of titleLines) {
+    ctx.fillText(tl, W / 2, titleY);
+    titleY += 42;
+  }
 
   // Decorative divider under header
+  const dividerY = titleLines.length > 1 ? 260 : 238;
   ctx.strokeStyle = p.gold;
   ctx.lineWidth = 2;
   ctx.beginPath();
-  ctx.moveTo(W / 2 - 90, 238);
-  ctx.lineTo(W / 2 + 90, 238);
+  ctx.moveTo(W / 2 - 90, dividerY);
+  ctx.lineTo(W / 2 + 90, dividerY);
   ctx.stroke();
 
   // Oversized typographic quote mark
@@ -201,9 +210,9 @@ function drawQuoteCard(
   ctx.fillText(bookMetadata.author, W / 2, H - 142);
 
   ctx.fillStyle = p.muted;
-  ctx.font = '600 22px "Inter", system-ui, sans-serif';
+  ctx.font = '600 18px "Inter", system-ui, sans-serif';
   ctx.fillText(
-    `${bookMetadata.title}  •  ${quote.pdfPage}-бет  •  Астана, ${bookMetadata.year}`,
+    `${meta.fullTitle}  •  ${quote.pdfPage}-бет  •  ${meta.city}, ${bookMetadata.year}`,
     W / 2,
     H - 102
   );
@@ -227,16 +236,16 @@ export const QuoteCardModal: React.FC<QuoteCardModalProps> = ({
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    drawQuoteCard(canvas, quote, palette);
+    drawQuoteCard(canvas, quote, palette, lang);
     // Re-draw once webfonts finish loading to guarantee Lora/Cormorant rendering
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
         if (canvasRef.current) {
-          drawQuoteCard(canvasRef.current, quote, palette);
+          drawQuoteCard(canvasRef.current, quote, palette, lang);
         }
       });
     }
-  }, [quote, palette]);
+  }, [quote, palette, lang]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {

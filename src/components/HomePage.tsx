@@ -158,8 +158,8 @@ export const HomePage: React.FC<HomePageProps> = ({
               </div>
 
               {/* Exact Book Title */}
-              <h1 className="mt-4 font-display text-2xl font-bold leading-[1.15] tracking-tight text-[#16263B] sm:mt-5 sm:text-5xl lg:text-[3.4rem]">
-                {meta.title}
+              <h1 className="mt-4 font-display text-2xl font-bold leading-[1.15] tracking-tight text-[#16263B] sm:mt-5 sm:text-4xl lg:text-[2.85rem]">
+                {meta.fullTitle}
               </h1>
 
               {/* Author & Publisher */}
@@ -705,8 +705,8 @@ export const HomePage: React.FC<HomePageProps> = ({
         <div className="relative mx-auto max-w-6xl px-4 pb-12 pt-6 sm:px-6 lg:px-8">
           <div className="grid gap-8 md:grid-cols-12">
             <div className="md:col-span-6">
-              <p className="font-display text-2xl font-bold text-[#FAF8F5]">
-                {meta.title}
+              <p className="font-display text-xl font-bold text-[#FAF8F5] sm:text-2xl">
+                {meta.fullTitle}
               </p>
               <p className="mt-1 text-sm text-[#D9B650]">
                 {meta.author}

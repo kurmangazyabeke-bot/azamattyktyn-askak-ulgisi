@@ -4,6 +4,7 @@ export const LOCALIZED_META: Record<
   UiLanguage,
   {
     title: string;
+    fullTitle: string;
     subtitle: string;
     author: string;
     publisher: string;
@@ -20,6 +21,7 @@ export const LOCALIZED_META: Record<
 > = {
   kk: {
     title: 'Азаматтықтың асқақ үлгісі',
+    fullTitle: 'Азаматтықтың асқақ үлгісі - Құттықожаев Ибадулла Дүйсенбайұлы',
     subtitle: 'Естелік кітап',
     author: 'Бердібекова Рахия Шалқарқызы',
     publisher: '«СӨЗ» баспасы',
@@ -35,6 +37,7 @@ export const LOCALIZED_META: Record<
   },
   ru: {
     title: 'Высокий образец гражданственности',
+    fullTitle: 'Высокий образец гражданственности - Куттыкожаев Ибадулла Дуйсенбайулы',
     subtitle: 'Книга воспоминаний',
     author: 'Бердибекова Рахия Шалкаркызы',
     publisher: 'Издательство «СӨЗ»',
@@ -50,6 +53,7 @@ export const LOCALIZED_META: Record<
   },
   en: {
     title: 'A Noble Example of Citizenship',
+    fullTitle: 'A Noble Example of Citizenship - Ibadulla Duysenbayuly Kuttykozhayev',
     subtitle: 'Memoir Book',
     author: 'Rakhiya Shalkarkyzy Berdibekova',
     publisher: '“SOZ” Publishing House',
