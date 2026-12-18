@@ -651,79 +651,12 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* Soft S-Wave Transition: Contents -> Photo Chronicle */}
-      <SectionDivider
-        variant="soft-wave"
-        topColor="#FAF8F5"
-        bottomColor="#F3EFE8"
-        showMedallion={false}
-      />
-
       {/* ================================================================= */}
-      {/* 3. ФОТОШЕЖІРЕ PREVIEW GALLERY                                     */}
-      {/* ================================================================= */}
-      <section
-        id="archive"
-        className="scroll-mt-20 bg-[#F3EFE8] py-12 sm:py-16"
-      >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C59B27]">
-                98–113 {t.pagesUnit}
-              </p>
-              <h2 className="mt-1.5 font-display text-2xl font-bold text-[#16263B] sm:text-4xl">
-                {t.archivePreviewHeading}
-              </h2>
-              <p className="mt-1.5 max-w-2xl text-xs text-[#16263B]/65 sm:mt-2 sm:text-sm">
-                {t.archivePreviewSubheading}
-              </p>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => onSelectTab('archive')}
-              className="inline-flex items-center gap-2 self-start rounded-xl bg-[#16263B] px-5 py-3 text-sm font-semibold text-[#FAF8F5] shadow-sm transition-all hover:bg-[#223754] sm:self-auto"
-            >
-              <Camera className="h-4 w-4 text-[#C59B27]" />
-              <span>{t.archiveOpenAll}</span>
-              <ArrowRight className="h-4 w-4 text-[#C59B27]" />
-            </button>
-          </div>
-
-          <PhotoArchiveCarousel
-            images={previewPhotos}
-            lang={lang}
-            onOpenLightbox={(photo, showOriginal = false) => {
-              const fullArchiveIndex = archiveImages.findIndex(
-                (a) => a.id === photo.id
-              );
-              if (fullArchiveIndex >= 0) {
-                setLightboxState({
-                  index: fullArchiveIndex,
-                  showOriginalPage: showOriginal,
-                });
-              }
-            }}
-            onOpenPageInPdf={onOpenPageInPdf}
-          />
-        </div>
-      </section>
-
-      {/* Soft S-Wave Transition: Photo Chronicle -> Community Articles */}
-      <SectionDivider
-        variant="soft-wave"
-        topColor="#F3EFE8"
-        bottomColor="#FAF8F5"
-        showMedallion={false}
-      />
-
-      {/* ================================================================= */}
-      {/* 4. COMMUNITY ARTICLES SECTION (MAX 6 ARTICLES = 2 ROWS x 3 COLS)  */}
+      {/* 3. COMMUNITY ARTICLES SECTION (MAX 6 ARTICLES = 2 ROWS x 3 COLS)  */}
       {/* ================================================================= */}
       <section
         id="articles"
-        className="scroll-mt-20 bg-[#FAF8F5] py-12 sm:py-16"
+        className="scroll-mt-20 border-t border-[#16263B]/10 bg-[#FAF8F5] py-12 sm:py-16"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="mb-9 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -833,10 +766,69 @@ export const HomePage: React.FC<HomePageProps> = ({
         </div>
       </section>
 
-      {/* Sculpted Dome Arch Transition: Community Articles -> Colophon Footer */}
+      {/* Soft S-Wave Transition: Community Articles -> Photo Chronicle */}
+      <SectionDivider
+        variant="soft-wave"
+        topColor="#FAF8F5"
+        bottomColor="#F3EFE8"
+        showMedallion={false}
+      />
+
+      {/* ================================================================= */}
+      {/* 4. ФОТОШЕЖІРЕ PREVIEW GALLERY                                     */}
+      {/* ================================================================= */}
+      <section
+        id="archive"
+        className="scroll-mt-20 bg-[#F3EFE8] py-12 sm:py-16"
+      >
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#C59B27]">
+                98–113 {t.pagesUnit}
+              </p>
+              <h2 className="mt-1.5 font-display text-2xl font-bold text-[#16263B] sm:text-4xl">
+                {t.archivePreviewHeading}
+              </h2>
+              <p className="mt-1.5 max-w-2xl text-xs text-[#16263B]/65 sm:mt-2 sm:text-sm">
+                {t.archivePreviewSubheading}
+              </p>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => onSelectTab('archive')}
+              className="inline-flex items-center gap-2 self-start rounded-xl bg-[#16263B] px-5 py-3 text-sm font-semibold text-[#FAF8F5] shadow-sm transition-all hover:bg-[#223754] sm:self-auto"
+            >
+              <Camera className="h-4 w-4 text-[#C59B27]" />
+              <span>{t.archiveOpenAll}</span>
+              <ArrowRight className="h-4 w-4 text-[#C59B27]" />
+            </button>
+          </div>
+
+          <PhotoArchiveCarousel
+            images={previewPhotos}
+            lang={lang}
+            onOpenLightbox={(photo, showOriginal = false) => {
+              const fullArchiveIndex = archiveImages.findIndex(
+                (a) => a.id === photo.id
+              );
+              if (fullArchiveIndex >= 0) {
+                setLightboxState({
+                  index: fullArchiveIndex,
+                  showOriginalPage: showOriginal,
+                });
+              }
+            }}
+            onOpenPageInPdf={onOpenPageInPdf}
+          />
+        </div>
+      </section>
+
+      {/* Sculpted Dome Arch Transition: Photo Chronicle -> Colophon Footer */}
       <SectionDivider
         variant="arch-up"
-        topColor="#FAF8F5"
+        topColor="#F3EFE8"
         bottomColor="#16263B"
         showMedallion
       />
